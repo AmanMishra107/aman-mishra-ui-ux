@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npx tsc --noEmit && npx vite build && node entries.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

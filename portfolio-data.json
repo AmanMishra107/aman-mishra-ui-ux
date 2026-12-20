@@ -1,0 +1,538 @@
+[
+  {
+    "slug": "orvane",
+    "name": "ORVANE",
+    "type": "Landing page",
+    "sector": "Luxury watches",
+    "category": "Product design",
+    "role": "Art direction and UI/UX design",
+    "date": "December 2026",
+    "featuredOrder": 1,
+    "theme": "watch",
+    "title": "One watch, three finishes",
+    "summary": "Switch between Cobalt Blue, Solar Orange and Glacier White. The price and reference change with the watch, so you can see exactly what sets each edition apart.",
+    "tags": [
+      "Figma",
+      "UI/UX",
+      "Prototyping",
+      "Responsive web"
+    ],
+    "metric": [
+      "03",
+      "watch finishes"
+    ],
+    "cover": "/portfolio/orvane/01-Cover.webp",
+    "coverAlt": "ORVANE Strata 01 mechanical watch in Cobalt Blue shown on the desktop product page.",
+    "designUrl": "https://www.figma.com/design/J7gZPEhzcb8G3iFUD7OrgX/ORVANE?node-id=2-3",
+    "desktopDesignUrl": "https://www.figma.com/design/J7gZPEhzcb8G3iFUD7OrgX/ORVANE?node-id=4-87",
+    "mobileDesignUrl": null,
+    "prototypeUrl": "https://www.figma.com/proto/J7gZPEhzcb8G3iFUD7OrgX/ORVANE?node-id=3-23&starting-point-node-id=3%3A23&scaling=scale-down-width&content-scaling=fixed",
+    "mobilePrototypeUrl": "https://www.figma.com/proto/J7gZPEhzcb8G3iFUD7OrgX/ORVANE?node-id=3-554&starting-point-node-id=3%3A554&scaling=scale-down&content-scaling=fixed",
+    "demoUrl": null,
+    "gallery": [
+      {
+        "src": "/portfolio/orvane/01-Cover.webp",
+        "caption": "ORVANE",
+        "alt": "The Strata 01 in Cobalt Blue on the desktop landing page.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/02-The-brief.webp",
+        "caption": "The brief",
+        "alt": "The design brief, project scope, role and platforms for the watch concept.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/03-Identity.webp",
+        "caption": "Identity",
+        "alt": "The ORVANE wordmark grid alongside the Solar Orange watch face.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/04-Typography-and-colour.webp",
+        "caption": "Typography and colour",
+        "alt": "Manrope, DM Sans and IBM Plex Mono with cobalt, solar, glacier, ink and paper swatches.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/05-Finish-selector.webp",
+        "caption": "Finish selector",
+        "alt": "Three phone layouts show Cobalt Blue, Solar Orange and Glacier White with the price and finish selector.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/06-Comparison.webp",
+        "caption": "Compare finishes",
+        "alt": "A three-column comparison on desktop becomes three stacked watch summaries on mobile.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/07-The-movement.webp",
+        "caption": "Inside the movement",
+        "alt": "A close view of the Calibre O–1 mechanism and the mobile specification sheet.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/08-Responsive-grid.webp",
+        "caption": "Responsive grid",
+        "alt": "The collection on a 12-column desktop grid and a four-column mobile grid.",
+        "tall": false
+      },
+      {
+        "src": "/portfolio/orvane/09-Full-landing-page.webp",
+        "caption": "Full landing page",
+        "alt": "Complete desktop and mobile designs from the watch selector through the specifications and footer.",
+        "tall": true
+      },
+      {
+        "src": "/portfolio/orvane/10-Closing-credits.webp",
+        "caption": "Credits",
+        "alt": "ORVANE concept by Aman Mishra, with a close-up of the blue Strata watch.",
+        "tall": false
+      }
+    ],
+    "problem": "The three editions share a movement. A close-up helps a buyer see the finish, but it leaves the price and reference hard to compare.",
+    "task": "Let someone try all three finishes, check the specifications and return to the watch they prefer.",
+    "approach": "I connected the hero, comparison and specifications in Figma. Each view keeps the selected edition in sight.",
+    "decisions": [
+      [
+        "Change the finish in place",
+        "A swatch or arrow changes the watch, its name, reference and price together. Each finish has a written label so colour alone never has to explain the choice.",
+        [
+          "Cobalt Blue",
+          "Solar Orange",
+          "Glacier White"
+        ],
+        "Three states of the mobile selector."
+      ],
+      [
+        "Keep differences aligned",
+        "Desktop visitors can scan across three editions. I grouped each watch with its details on a phone, keeping the same order without horizontal scrolling.",
+        [
+          "Finish",
+          "Case",
+          "Price"
+        ],
+        "The same comparison at two widths."
+      ],
+      [
+        "Open the right specifications",
+        "View specifications jumps straight to the chosen edition. A close view of the movement makes it easier to connect each technical detail to the watch.",
+        [
+          "Product",
+          "Movement",
+          "Specifications"
+        ],
+        "The mechanism and the selected watch’s specifications."
+      ]
+    ],
+    "comparison": [
+      "On a 1440 px canvas, the collection spans twelve columns and all three finishes sit side by side.",
+      "At 390 px, a four-column grid keeps each watch beside its reference and price."
+    ],
+    "outcome": "A connected product page with desktop and mobile prototypes. ORVANE is an independent concept. The watches, pricing and specifications are fictional. Product imagery was generated with Figma AI.",
+    "future": "I’d ask someone to compare two finishes, open the specifications and return to their first choice. I’d watch for any point where they lose track of the edition."
+  },
+  {
+    "date": "December 2026",
+    "featuredOrder": 2,
+    "mobileDesignUrl": null,
+    "prototypeUrl": "https://www.figma.com/proto/NnNVWrInXyPu7SZNcyMMAj?node-id=1-949",
+    "mobilePrototypeUrl": "https://www.figma.com/proto/NnNVWrInXyPu7SZNcyMMAj?node-id=1-1386",
+    "demoUrl": "/portfolio/rove/index.html",
+    "cover": "/portfolio/rove/open0.webp",
+    "gallery": [
+      {
+        "src": "/portfolio/rove/spot1.webp",
+        "alt": "Reinforced mesh note open on the shoe",
+        "caption": "Reinforced mesh note open on the shoe"
+      },
+      {
+        "src": "/portfolio/rove/blue1.webp",
+        "alt": "Glacier / Volt colour and UK sizes",
+        "caption": "Glacier / Volt colour and UK sizes"
+      },
+      {
+        "src": "/portfolio/rove/bag1.webp",
+        "alt": "Two pairs in the bag at ₹29,980",
+        "caption": "Two pairs in the bag at ₹29,980"
+      },
+      {
+        "src": "/portfolio/rove/payment1.webp",
+        "alt": "One pair with express delivery at ₹15,189",
+        "caption": "One pair with express delivery at ₹15,189"
+      },
+      {
+        "src": "/portfolio/rove/open0.webp",
+        "alt": "Full desktop storefront",
+        "caption": "Full desktop storefront"
+      },
+      {
+        "src": "/portfolio/rove/open1.webp",
+        "alt": "Mobile storefront",
+        "caption": "Mobile storefront"
+      }
+    ],
+    "slug": "rove",
+    "name": "ROVE",
+    "type": "E-commerce",
+    "sector": "Trail footwear",
+    "category": "E-commerce concept",
+    "role": "UI/UX design and frontend development",
+    "tags": [
+      "Figma",
+      "E-commerce",
+      "Interaction design",
+      "Responsive web"
+    ],
+    "metric": [
+      "06",
+      "colour options"
+    ],
+    "designUrl": "https://www.figma.com/design/NnNVWrInXyPu7SZNcyMMAj?node-id=8-92",
+    "desktopDesignUrl": "https://www.figma.com/design/NnNVWrInXyPu7SZNcyMMAj?node-id=1-949",
+    "theme": "trail",
+    "title": "Finding the right fit for a trail run",
+    "summary": "I placed the fit guide beside the shoe sizes. A runner can check foot length, pick a UK size and keep the colour they chose all the way to checkout.",
+    "coverAlt": "ROVE Rift 01 desktop landing page in the mountains, with Glacier / Volt selected on mobile.",
+    "problem": "A runner can see a shoe online, but can’t try it on. Switching between a product page and a separate sizing chart makes it easy to lose a choice.",
+    "task": "Pick a colour, check the fit and review the full cost of a pair of Rift 01s.",
+    "approach": "I kept the guide close to the sizes and carried the selection through the bag and order review.",
+    "decisions": [
+      [
+        "Explain the material in place",
+        "A marker on the upper opens a note about the reinforced mesh. It connects a material name to the part of the shoe it describes.",
+        [
+          "Rift 01",
+          "Upper detail",
+          "Reinforced mesh"
+        ],
+        "The feature stays anchored to the shoe."
+      ],
+      [
+        "Change size, keep the colour",
+        "A runner picks Glacier / Volt, then opens the fit guide beside the UK sizes. In this concept, selecting 27 cm sets UK 8. The colour stays selected.",
+        [
+          "Glacier / Volt",
+          "27 cm",
+          "UK 8"
+        ],
+        "This mapping belongs to the ROVE concept only."
+      ],
+      [
+        "Show the total before confirmation",
+        "The bag updates the subtotal as quantity changes. In the review, express delivery adds ₹199 to one ₹14,990 pair. This is a simulated checkout. No payment is taken.",
+        [
+          "1 pair · ₹14,990",
+          "Express · ₹199",
+          "Total · ₹15,189"
+        ],
+        "The review separates the product price from delivery."
+      ]
+    ],
+    "comparison": [
+      "Keep the shoe and material note in view beside the size selector.",
+      "Put the fit guide next to the sizes, with the current colour visible above."
+    ],
+    "outcome": "The prototype shows how a product selection survives a change of size and travels into order review.",
+    "future": "I’d ask runners to switch colours after choosing a size and check whether they can predict what the bag will show.",
+    "foreground": "/portfolio/rove/blue1.webp"
+  },
+  {
+    "date": "December 2026",
+    "featuredOrder": 3,
+    "mobileDesignUrl": "https://www.figma.com/design/TXaNspEu47iojICIIpX5R6?node-id=3-2",
+    "prototypeUrl": null,
+    "mobilePrototypeUrl": null,
+    "demoUrl": null,
+    "cover": null,
+    "gallery": [],
+    "slug": "tone-orbit",
+    "name": "Tōne Orbit",
+    "type": "Landing page",
+    "sector": "Wireless speaker",
+    "category": "Product landing page concept",
+    "role": "UI/UX design and interaction development",
+    "tags": [
+      "Figma",
+      "Landing page",
+      "Audio",
+      "JavaScript"
+    ],
+    "metric": [
+      "12s",
+      "audio preview"
+    ],
+    "designUrl": "https://www.figma.com/design/TXaNspEu47iojICIIpX5R6?node-id=2-2",
+    "desktopDesignUrl": "https://www.figma.com/design/TXaNspEu47iojICIIpX5R6?node-id=2-2",
+    "theme": "audio",
+    "title": "One speaker, one audio preview",
+    "summary": "The dial takes centre stage in a close-up. Start a 12-second sound preview, scroll to the next control and pause at the same point.",
+    "coverAlt": "Tōne Orbit concept artwork with a precision dial, a waveform and a 12-second label on butter yellow.",
+    "problem": "A long product page can put the original audio control several screens away. A second, independent player would restart the same clip.",
+    "task": "Inspect the dial and follow one sound sample while moving down the page.",
+    "approach": "I designed two controls that read from one timeline. JavaScript handles the playback state in the coded interaction.",
+    "decisions": [
+      [
+        "Start at the dial",
+        "I bring the volume dial into close view. The tick marks make the direction of adjustment clear before the page pulls back to the wider product.",
+        [
+          "Close-up",
+          "Volume scale",
+          "Speaker view"
+        ],
+        "The dial is a visual reference for the physical control."
+      ],
+      [
+        "Keep both controls in sync",
+        "The coded demo uses a single audio timeline for both controls and the animated waveform. A pause at five seconds appears at five seconds everywhere. This static diagram illustrates that shared state.",
+        [
+          "Top · 00:05",
+          "00:05 / 00:12",
+          "Lower · 00:05"
+        ],
+        "Playback is a JavaScript interaction. The diagram has no audio."
+      ],
+      [
+        "Make room for a thumb",
+        "I checked the gallery, controls and demo checkout at four widths from 320 to 1440 px. Narrow layouts put the control beneath the product so neither competes for space.",
+        [
+          "320 px",
+          "4 widths",
+          "1440 px"
+        ],
+        "The same sequence needs to work on narrow and wide screens."
+      ]
+    ],
+    "comparison": [
+      "Place the product close-up and playback information side by side.",
+      "Stack the controls below the image and keep the time beside the waveform."
+    ],
+    "outcome": "The interaction demonstrates how one timeline can follow the visitor through a long landing page.",
+    "future": "I’d ask listeners to pause the preview from the second control and check whether they expect the first one to update."
+  },
+  {
+    "date": "December 2026",
+    "featuredOrder": 4,
+    "mobileDesignUrl": "https://www.figma.com/design/M8U9CFnZqNM3NcUVKmeiHP?node-id=3-2",
+    "prototypeUrl": null,
+    "mobilePrototypeUrl": null,
+    "demoUrl": null,
+    "cover": null,
+    "gallery": [],
+    "slug": "mora",
+    "name": "Mora",
+    "type": "Hospitality",
+    "sector": "Hospitality",
+    "category": "Fictional café in Bandra, Mumbai",
+    "role": "UI/UX design and interactive prototyping",
+    "tags": [
+      "Figma",
+      "Hospitality",
+      "Menu design",
+      "Booking flow"
+    ],
+    "metric": [
+      "04",
+      "café views"
+    ],
+    "designUrl": "https://www.figma.com/design/M8U9CFnZqNM3NcUVKmeiHP?node-id=2-2",
+    "desktopDesignUrl": "https://www.figma.com/design/M8U9CFnZqNM3NcUVKmeiHP?node-id=2-2",
+    "theme": "cafe",
+    "title": "From the menu to a table in Bandra",
+    "summary": "Explore the menu, compare four views of the café and review a table reservation. The booking flow carries the event, time and seating choice into one final check.",
+    "coverAlt": "Mora café poster with a green coffee cup and cream lettering in a sunlit arch.",
+    "problem": "Before choosing a table, visitors need to know what they can eat and how the space feels. Mora is a fictional café in Bandra, Mumbai.",
+    "task": "Check the menu, choose a setting and review a table for an event.",
+    "approach": "I brought the menu and four views of the space into the booking journey, then made each selection editable at review.",
+    "decisions": [
+      [
+        "See what’s on the menu",
+        "Categories make the list easier to scan. A plant-based filter narrows the options while keeping prices beside the dish names.",
+        [
+          "Menu category",
+          "Plant-based",
+          "Dishes and prices"
+        ],
+        "A visitor can check their options before choosing a table."
+      ],
+      [
+        "Choose a setting",
+        "I gave each view a specific question to answer, from how far apart the tables are to what the space feels like in the evening.",
+        [
+          "Dining room · Table spacing",
+          "Courtyard · Outdoor seating",
+          "Coffee bar · Counter seats",
+          "After hours · Evening light"
+        ],
+        "Each view helps a visitor picture a different kind of visit."
+      ],
+      [
+        "Review the whole plan",
+        "The event suggests a time. Visitors choose party size and seating, then edit those choices from a single review. This is a demo reservation for a fictional café. No booking is sent.",
+        [
+          "Event",
+          "Suggested time",
+          "Party size",
+          "Seating",
+          "Editable review"
+        ],
+        "An edit keeps the other reservation details in place."
+      ]
+    ],
+    "comparison": [
+      "Show the seating choices alongside the current reservation summary.",
+      "Use one decision per step and gather all selections in the final review."
+    ],
+    "outcome": "The prototype connects a menu choice and a view of the space to an editable table request.",
+    "future": "I’d ask visitors to change only the seating choice at review and see if they trust the other details to stay in place."
+  },
+  {
+    "slug": "kirti-kunj",
+    "name": "Kirti Kunj Jewellers",
+    "sector": "Jewellery",
+    "theme": "gems",
+    "tags": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "metric": [
+      "08",
+      "categories in the menu"
+    ],
+    "cover": "/portfolio/kirti-kunj/model.webp",
+    "coverAlt": "Kirti Kunj Jewellers in gold beside a model wearing a pendant and earrings.",
+    "title": "Browsing jewellery by collection",
+    "summary": "I built a responsive jewellery storefront with a sliding menu, collection banners and a carousel for browsing pieces side by side.",
+    "problem": "A shopper looking for earrings shouldn’t have to scroll through every collection to find them.",
+    "task": "Give visitors a quick way to browse by category while leaving space for the jewellery photography.",
+    "approach": "I paired a compact category menu with large banners, then used smaller product groups for a closer look.",
+    "decisions": [
+      [
+        "Start with the piece",
+        "I used familiar names like rings, earrings and pendants in the navigation. A visitor can start with the kind of piece they have in mind.",
+        [
+          "Rings",
+          "Earrings",
+          "Pendants"
+        ],
+        "Three of the eight categories in the header."
+      ],
+      [
+        "Give each collection space",
+        "I used wide crops to show the jewellery in context. The smaller images below let individual pieces stand out.",
+        [
+          "Collection banner",
+          "Category tiles",
+          "Product details"
+        ],
+        "How the page moves from a collection to individual pieces."
+      ],
+      [
+        "Make the menu fit a phone",
+        "On narrow screens I moved the category list into a side panel. Visitors can open it, scan the names and close it to see the page again.",
+        [
+          "Open menu",
+          "Browse categories",
+          "Close panel"
+        ],
+        "The navigation keeps the category names visible on separate lines."
+      ]
+    ],
+    "comparison": [
+      "A horizontal menu puts all eight categories above the photography.",
+      "A slide-out panel gives longer category names their own line."
+    ],
+    "outcome": "I used Tailwind CSS for the responsive layout and JavaScript for the menu and carousel. The live project is a storefront landing page.",
+    "future": "I’d ask someone to find a gift on a phone and watch whether they start with the menu or the collection images.",
+    "date": "August 2025",
+    "type": "Frontend",
+    "role": "Frontend development",
+    "category": "Landing page",
+    "featuredOrder": null,
+    "designUrl": null,
+    "desktopDesignUrl": null,
+    "mobileDesignUrl": null,
+    "prototypeUrl": null,
+    "mobilePrototypeUrl": null,
+    "demoUrl": null,
+    "gallery": [],
+    "liveUrl": "https://jewellery-landing-page-six.vercel.app/",
+    "repoUrl": "https://github.com/AmanMishra107/jewellery-landing-page"
+  },
+  {
+    "slug": "kenzo-fitness",
+    "name": "Kenzo Fitness",
+    "sector": "Fitness",
+    "theme": "fitness",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "metric": [
+      "04",
+      "training plans"
+    ],
+    "cover": "/portfolio/kenzo-fitness/athlete.webp",
+    "coverAlt": "Kenzo Fitness in lime lettering behind the athlete from the landing page.",
+    "title": "Comparing four training plans",
+    "summary": "I built a fitness landing page with interactive plan cards, trainer profiles and a mobile menu that jumps to each section.",
+    "problem": "A visitor may know their training goal without knowing which programme fits it.",
+    "task": "Let someone compare programmes, find a trainer and reach the contact options on one page.",
+    "approach": "I put each training goal on the face of a card and its programme details on the reverse.",
+    "decisions": [
+      [
+        "Lead with a goal",
+        "The first side of each card names a training goal. I kept the additional details on the other side so the four options are easy to scan.",
+        [
+          "Strength & Skill",
+          "Fat Loss",
+          "HIIT Performance"
+        ],
+        "Three of the four programme choices."
+      ],
+      [
+        "Keep the details close",
+        "Flipping the card reveals what the plan includes. A visitor can return to the overview without opening a different page.",
+        [
+          "Read the goal",
+          "Reveal the plan",
+          "Compare another"
+        ],
+        "Each programme has an overview and a detail view."
+      ],
+      [
+        "Connect the sections",
+        "I linked the menu to the page sections so visitors can move from plans to coaches and exercise examples without scrolling past everything in between.",
+        [
+          "Plans",
+          "Trainers",
+          "Exercise"
+        ],
+        "Destinations in the main navigation."
+      ]
+    ],
+    "comparison": [
+      "The navigation stays in a single row with links to the training sections.",
+      "A compact menu keeps the same section links within reach."
+    ],
+    "outcome": "I used CSS for the layout and card transitions, with JavaScript for the menu, page interactions and contact panel. This is a frontend demo.",
+    "future": "I’d compare a tap-to-reveal card with an expanded list to see which makes it easier to compare two plans using a keyboard or phone.",
+    "date": "August 2025",
+    "type": "Frontend",
+    "role": "Frontend development",
+    "category": "Landing page",
+    "featuredOrder": null,
+    "designUrl": null,
+    "desktopDesignUrl": null,
+    "mobileDesignUrl": null,
+    "prototypeUrl": null,
+    "mobilePrototypeUrl": null,
+    "demoUrl": null,
+    "gallery": [],
+    "liveUrl": "https://kenzo-fitness.vercel.app/",
+    "repoUrl": "https://github.com/AmanMishra107/kenzo-fitness"
+  }
+]

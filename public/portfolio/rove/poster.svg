@@ -1,0 +1,30 @@
+<svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c2564"/><stop offset=".58" stop-color="#558ed0"/><stop offset="1" stop-color="#182c50"/></linearGradient>
+<linearGradient id="sole" x2=".2" y2="1"><stop stop-color="#d8ff56"/><stop offset="1" stop-color="#83ae00"/></linearGradient>
+<pattern id="mesh" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 2l2 4 3-4" stroke="#60798a" fill="none" opacity=".52"/></pattern>
+<pattern id="grip" width="43" height="35" patternUnits="userSpaceOnUse"><path d="M0 0h43l-7 24-19 8-10-5z" fill="#101925"/></pattern>
+<filter id="rock"><feTurbulence baseFrequency=".4" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+<path fill="url(#sky)" d="M0 0h800v800H0z"/>
+<g fill="#f7fffd" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle"><text x="377" y="320" font-style="italic" font-size="272" letter-spacing="-20">ROVE</text></g>
+<path fill="#a6c8eb" d="M0 446l155-130 46 28 87-94 21 11 49-49 83 117 80 22 53-63 32 7 81-93 113 113v485H0z"/>
+<path fill="#204681" d="M0 448l155-132-68 117 126-81 77-98-25 80 90-111-22 72 27-36 53 117 44 10 105-69-44 72 97-67 72-119-15 110 41-30-9 50 96-18v485H0z"/>
+<path fill="#0d2553" d="M0 514l139-75 48 21 138-108-23 56 110-41 72 102 185-111 25 9 106-56v489H0z"/>
+<path fill="#071636" d="M0 438l94 55 86-5 163 118 144-61 56-6 127-103 130-76v440H0z"/>
+<path filter="url(#rock)" opacity=".31" style="mix-blend-mode:screen" d="M0 0h800v800H0z"/>
+<circle cx="615" cy="412" r="121" fill="#ff5c1a"/>
+<g transform="rotate(-16 400 462)">
+<path d="M125 492l-10-138q0-18 16-11l33 64" fill="none" stroke="#ceff10" stroke-width="16"/>
+<path d="M108 521q22-171 55-163 25 13 51 64 58 41 115-53l-19-47 32-7 119 99q53 41 177 72 69 12 68 65L106 564z" fill="#d3e2ee" stroke="#12273d" stroke-width="7"/>
+<path d="M110 502l66-124 54 76 108-83 129 61 176 58 34 39H136z" fill="url(#mesh)"/>
+<path fill="#15334c" d="M105 546l18-128 71 64 75-7 76-80 101 46-87 82 39-59-118 78zM397 523l120-60 54 15-129 56zM603 538l47-49q62 8 63 60z"/>
+<path d="M160 446l91 57 147-44-122 69z" fill="#c0fb0e"/>
+<path d="M310 402l56-34m-33 53 55-35m-33 52 54-33m-32 54 56-38m-32 50 51-35" stroke="#fff" stroke-linecap="round" stroke-width="10"/>
+<path d="M92 543l5 43q71 33 287 5 289 49 339-48z" fill="#111b2d"/>
+<path fill="url(#grip)" d="M97 554l11 52 277-7 249 1 77-53z"/>
+<path fill="url(#sole)" d="M91 510l159 27 127-12 139 18 202-19q17 45-113 55l-123 3-104-10-137 12-154-21z"/>
+<path fill="#f2ffdb" d="M94 520l178 23-124-1 215 18-145-4 148 14-135 6-142-20z"/>
+<path stroke="#425813" fill="none" stroke-width="4" d="M464 543l17 35m14-31 18 32m17-32 19 32m16-35 20 32m16-37 18 33"/>
+</g>
+<g fill="white" font-family="monospace" font-size="20" letter-spacing="2"><text x="55" y="80">RIFT 01</text><text x="745" y="80" text-anchor="end">TRAIL RUNNING</text><text x="153" y="734">GLACIER / VOLT</text><text x="745" y="734" text-anchor="end">01 — 06</text></g>
+<circle cx="78" cy="728" r="22" fill="#c5dce7"/><circle cx="109" cy="728" r="22" fill="#c9fb34"/></svg>

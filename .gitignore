@@ -1,0 +1,9 @@
+node_modules/
+dist/
+Behance/
+Open-Portfolio.html
+.vercel/
+.DS_Store
+*.local
+.env*
+!.env.example

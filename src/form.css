@@ -1,0 +1,82 @@
+.contact form {--pad:clamp(18px,2vw,32px);padding:var(--pad);padding-block:calc(var(--pad) - 7px) 0;scroll-margin-top:0;border-radius:20px}
+.contact>div {min-width:0}
+.contact form h2 {font-size:clamp(1.62rem,2vw,2.3rem);letter-spacing:-.055em;line-height:1.12}
+.contact .stepper {padding-bottom:10px;margin-bottom:29px}
+.contact .stepper button {min-height:35px}
+.stepper button span {margin-right:3px}
+.stepper:after {left:var(--at);transition:left .36s var(--ease)}
+.contact .stepper{isolation:isolate}
+.contact .stepper:before{z-index:-1;background:linear-gradient(var(--ink),var(--ink)) left bottom/var(--at) 2px no-repeat,#e5e5e5;transition:background-size .36s var(--ease)}
+.form-hint,.form-stage legend {font-size:.94rem;color:#383632;line-height:1.46;margin:0 0 21px}
+.form-stage .scope-group+ .scope-group {margin-top:21px}
+.scope-group legend,.contact .field label {font-weight:570;font-size:.9rem;color:var(--ink);margin-bottom:8px}
+.scope-picker {position:relative}
+.scope-picker>button,.contact .field :is(select,input,textarea) {background-color:var(--paper);border:1px solid transparent;padding:13px 16px;min-height:51px;width:100%;border-radius:12px;text-align:left;transition:background-color .22s}
+.scope-picker>button {display:flex;align-items:center;justify-content:space-between;min-height:60px;line-height:1.18;font-weight:520;padding:8px 17px}
+.scope-picker button svg {transition:rotate .25s}
+.scope-picker button[aria-expanded=true] svg {rotate:180deg}
+.scope-picker button:has(span:only-child),.scope-picker button:not(:has(small)),.contact .field select:has(option[value=""]:checked){color:#706d67}
+.scope-picker small{color:var(--soft);font-size:.8rem;margin-top:3px;font-weight:410}
+.scope-picker>[role=radiogroup]{position:absolute;z-index:6;inset:calc(100% + 5px) 0 auto;border:1px solid var(--line);border-radius:15px;background:white;padding:5px;box-shadow:0 9px 38px #180d0021;max-height:min(310px,42svh);overflow:auto}
+.scope-picker label,.chip-list label {display:flex;gap:10px;align-items:center;cursor:pointer;border-radius:10px;padding:9px 13px;line-height:1.22;font-weight:540}
+.scope-picker label:hover,.scope-picker label:focus-within {background:var(--paper)}
+.chip-list {display:flex;flex-wrap:wrap;gap:8px}
+.chip-list label {padding:10px 19px 10px 10px;background:var(--paper);border-radius:50px;font-size:.91rem;min-height:40px}
+.contact input[type=radio],.checks input {appearance:none;width:20px;height:20px;flex:none;margin:0;border-radius:100%;border:1px solid #1113;background:transparent;display:grid;place-content:center;cursor:pointer}
+.checks input {width:22px;height:22px}
+.contact :is(.chip-list,.checks) label {transition:color .22s,background-color .22s}
+.contact :is(.chip-list,.checks) label:hover,.scope-picker>button:hover,.contact .field :is(select,input,textarea):hover {background-color:#eeeae3}
+.contact :is(.chip-list,.checks) label:has(:checked) {color:white;background:#101010;border-color:transparent}
+.contact .checks :checked+span .service-note {color:#eeeae5}
+.contact :is(input[type=radio],input[type=checkbox]):checked {background:var(--orange);border-color:var(--orange);box-shadow:none}
+.contact :is(input[type=radio],input[type=checkbox]):checked:after {content:'';width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;rotate:-45deg;translate:0 -1px}
+.contact .field{margin:0}
+.contact .pair+.pair,.contact .pair+.field {margin-top:13px}
+.contact .field label {display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.contact .field label span {font:400 .74rem Spline,monospace;color:var(--soft)}
+.contact .field textarea {display:block;min-height:140px}
+.contact .field select {padding-right:34px;background-size:11px;background-position:right 17px center}
+.contact .field [aria-invalid=true],.contact .scope-picker button[aria-invalid=true] {border-color:#ba3620}
+.contact .formEnd {margin:28px calc(-1 * var(--pad)) 0;padding:16px var(--pad) 24px;border-radius:0 0 20px 20px;border-color:#17171720;gap:15px;z-index:3}
+.formEnd .back-step {margin-right:auto;display:flex;align-items:center;font-size:.92rem;gap:8px;font-weight:540;min-height:44px}
+.formEnd .back-step .disc {rotate:180deg;border:1px solid var(--line);width:36px;height:36px;color:var(--ink)}
+.formEnd .back-step:hover .disc {background:var(--ink);color:white}
+.formEnd .pill {min-height:48px;gap:13px;font-size:.9rem;padding:6px 6px 6px 22px}
+.formEnd .pill .disc {width:35px;height:35px}
+.formEnd .mono {font-size:.78rem}
+.contact .form-stage {animation:enter-step .32s var(--ease)}
+@keyframes enter-step {from{opacity:0;translate:13px 0}}
+@media(min-width:1024px){
+  .contact>div:first-child {align-self:stretch;display:flex;flex-direction:column}
+  .contact-details {margin-top:auto;padding-top:36px}
+  .contact h1 {max-width:11.6ch;text-wrap:balance}
+}
+@media(min-width:768px) and (max-width:1023px){.strip a small {display:none}}
+@media(max-width:767px) {
+  .contact form {--pad:clamp(12px,4vw,20px)}
+  .contact .stepper {gap:4px}
+  .contact .stepper button {min-height:44px;font-size:clamp(.72rem,3.3vw,.9rem);line-height:1.1}
+  .contact .stepper button span {display:block;margin-bottom:4px}
+  .contact .formEnd {padding-block:12px;gap:7px}
+  .contact .formEnd .pill {font-size:.83rem;padding-left:13px;gap:9px}
+  .formEnd .mono {font-size:.68rem}
+  .chip-list label {font-size:.85rem;min-height:44px;padding-right:13px}
+  .contact .pair {gap:13px}
+  .contact .formEnd:has(button[type=button].pill) .mono {display:none}
+}
+@media(max-width:400px) {.contact .formEnd .mono {display:none}}
+@media(prefers-reduced-motion:reduce){.contact .form-stage{animation:none}}
+@media(forced-colors:active){.contact input[type=radio],.contact input[type=checkbox]{appearance:auto}}
+.hp-field {position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.review-note {font-size:.93rem;color:#383632;margin-top:16px;line-height:1.55}
+.form-status {margin-top:12px;padding:12px 15px;border-radius:12px;font-size:.9rem;line-height:1.45;background:var(--paper);color:var(--ink)}
+.form-status.error {background:#fff1ed;color:#9b2814;border:1px solid #f7c7b9}
+.form-status.ok {background:#effaf2;color:#145c2f;border:1px solid #bde5c8}
+.enquiry-sent {padding:clamp(28px,3.2vw,46px)!important}
+.sent-badge {display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-size:1.35rem;font-weight:700;margin-bottom:18px}
+.enquiry-sent h2 {margin-bottom:10px}
+.sent-summary {margin:22px 0 26px;padding:16px 18px;border-radius:14px;background:var(--paper);display:grid;gap:8px;font-size:.92rem}
+.sent-summary p {display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.sent-summary b {color:var(--soft);font-weight:500}
+.sent-actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.formEnd .pill:disabled {opacity:.65;cursor:wait}
