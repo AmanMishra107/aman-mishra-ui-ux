@@ -3734,6 +3734,44 @@ main {
   margin-bottom: clamp(28px, 3.6vw, 44px);
 }
 
+.legal-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 560;
+  color: var(--ink);
+  transition: color .22s ease;
+}
+
+.legal-back .disc {
+  rotate: 180deg;
+  width: 34px;
+  height: 34px;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: background .22s ease, color .22s ease, border-color .22s ease, transform .28s var(--ease);
+}
+
+.legal-back:hover .disc,
+.legal-back:focus-visible .disc {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fffaf5;
+  transform: translateX(2px);
+}
+
 .legal-switch {
   display: inline-flex;
   padding: 4px;

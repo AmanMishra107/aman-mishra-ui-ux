@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { profile, two } from './data'
+import { Disc } from './ui'
 
 type PolicySection = {
   id: string
@@ -174,6 +175,7 @@ const termsSections: PolicySection[] = [
 
 export function Privacy() {
   const { hash } = useLocation()
+  const navigate = useNavigate()
   const [tab, setTab] = useState<'privacy' | 'terms'>(hash === '#terms' ? 'terms' : 'privacy')
   const sections = tab === 'privacy' ? privacySections : termsSections
   const [active, setActive] = useState(sections[0].id)
@@ -201,7 +203,19 @@ export function Privacy() {
   return (
     <div className="wrap inner legal-page">
       <div className="legal-topbar">
-        <div className="legal-switch" role="tablist" aria-label="Legal document">
+        <div className="legal-topbar-left">
+          <button
+            type="button"
+            className="legal-back"
+            onClick={() => {
+              if (window.history.length > 1) navigate(-1)
+              else navigate('/')
+            }}
+          >
+            <Disc />
+            Back
+          </button>
+          <div className="legal-switch" role="tablist" aria-label="Legal document">
           <button
             type="button"
             role="tab"
@@ -220,6 +234,7 @@ export function Privacy() {
           >
             Terms
           </button>
+        </div>
         </div>
         <span className="mono legal-updated">Last updated December 2026</span>
       </div>
