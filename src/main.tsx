@@ -16,6 +16,7 @@ import { Home, About } from './Home'
 import { Work, Study } from './Work'
 import { Services } from './Services'
 import { Contact } from './Contact'
+import { Privacy } from './Privacy'
 import './base.css'
 import './home.css'
 import './pages.css'
@@ -39,6 +40,10 @@ const meta: Record<string, string[]> = {
   '/services': [
     'Services',
     'Explore UI/UX design, web design, prototyping, e-commerce and frontend development.',
+  ],
+  '/privacy': [
+    'Privacy policy',
+    'How Aman Mishra collects, uses, and protects personal information when you visit this website or get in touch.',
   ],
 }
 for (const p of projects)
@@ -240,6 +245,7 @@ const router = (offline ? createHashRouter : createBrowserRouter)(
         { path: 'services', element: <Services /> },
         { path: 'about', element: <About /> },
         { path: 'contact', element: <Contact /> },
+        { path: 'privacy', element: <Privacy /> },
         { path: '*', element: <Missing /> },
       ],
     },

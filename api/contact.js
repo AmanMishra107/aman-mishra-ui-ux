@@ -120,11 +120,13 @@ export default async function handler(req, res) {
           subject,
           from_name: payload.name,
           email: payload.email,
+          replyto: payload.email,
+          botcheck: '',
           message: text,
         }),
       })
       const data = await response.json().catch(() => ({}))
-      if (!response.ok || data.success === false) {
+      if (!response.ok || data.success !== true) {
         console.error('Web3Forms error:', response.status, data)
         return res.status(502).json({ ok: false, error: 'Email delivery failed. Please try copying the brief.' })
       }

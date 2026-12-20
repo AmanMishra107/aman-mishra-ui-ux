@@ -332,7 +332,9 @@ export function Footer() {
       </div>
       <Fit footer />
       <div className="flex">
-        <span>© {new Date().getFullYear()} Aman Mishra</span>
+        <span className="footer-copy">
+          © {new Date().getFullYear()} Aman Mishra · <Link className="footer-legal" to="/privacy">Privacy</Link>
+        </span>
         <button
           onClick={() => {
             window.scrollTo({

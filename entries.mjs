@@ -6,6 +6,7 @@ const routes = [
   ['about', 'About me'],
   ['contact', 'Start a project'],
   ['services', 'Services'],
+  ['privacy', 'Privacy policy'],
   ...projects.map((p) => ['works/' + p.slug, p.name + ' case study']),
 ]
 for (const [path, title] of routes) {

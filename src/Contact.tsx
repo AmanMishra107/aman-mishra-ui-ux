@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { services, profile, two, asset } from './data'
-import { Out, Disc, LiveClock } from './ui'
+import { Out, Disc, Pill, LiveClock } from './ui'
 import { initial, validate, briefText, copyBrief, review, type Issues, type Draft } from './enquiry'
 const steps = ['Services', 'Scope', 'Details', 'Review']
 const questions = [
@@ -49,7 +50,7 @@ function ProjectPicker({value,select,invalid}:{value:string;select:(v:string)=>v
     </div>
   </div>
 }
-function Enquiry() {
+function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
   const [d, change] = useState(initial),
     [step, setStep] = useState(0),
     [max, visited] = useState(0),
@@ -125,10 +126,8 @@ function Enquiry() {
         )
         return
       }
-      focus.current = true
-      setSent(true)
-      setStatusTone('ok')
-      setStatus('Enquiry sent. Aman will reply to ' + d.email + '.')
+      onSent(d)
+      return
     } catch {
       setStatusTone('error')
       setStatus('Network error while sending. You can retry or copy your brief below.')
@@ -318,16 +317,14 @@ function Enquiry() {
             ))}
           </div>
           <p className="review-note">
-            Ready to send? Submit directly below, or{' '}
+            I use these details only to reply to your enquiry. See the{' '}
+            <Link className="uline" to="/privacy">
+              privacy policy
+            </Link>
+            .{' '}
             <button type="button" className="uline" onClick={copy}>
-              copy your brief
+              Copy brief
             </button>
-            {!profile.email && (
-              <>
-                {' '}to message on <Out href={profile.behance}>Behance</Out>
-              </>
-            )}
-            .
           </p>
           {status && <p role="status" className={'form-status ' + statusTone}>{status}</p>}
           {status.startsWith('Select') && (
@@ -359,6 +356,82 @@ function Enquiry() {
   )
 }
 export function Contact() {
+  const [submitted, setSubmitted] = useState<Draft | null>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (submitted) {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      headingRef.current?.focus({ preventScroll: true })
+    }
+  }, [submitted])
+
+  if (submitted) {
+    const firstName = submitted.name.trim().split(/\s+/)[0] || submitted.name.trim()
+    return (
+      <div className="wrap inner thanks-page">
+        <div className="thanks-grid">
+          <div className="thanks-copy">
+            <h1 ref={headingRef} tabIndex={-1}>
+              Thank you,
+              <br />
+              {firstName}
+              <span className="thanks-dot">.</span>
+            </h1>
+            <p className="thanks-sub">Here is what happens once your enquiry reaches me.</p>
+
+            <dl className="thanks-rows">
+              <div>
+                <dt className="mono">Services</dt>
+                <dd>{submitted.services.join(', ')}</dd>
+              </div>
+              <div>
+                <dt className="mono">Project</dt>
+                <dd>{submitted.project}</dd>
+              </div>
+              <div>
+                <dt className="mono">Launch</dt>
+                <dd>{submitted.launch}</dd>
+              </div>
+            </dl>
+
+            <div className="thanks-steps">
+              <div>
+                <span className="mono">Within one working day</span>
+                <b>A reply from me</b>
+              </div>
+              <div>
+                <span className="mono">The same week</span>
+                <b>A short call</b>
+              </div>
+              <div>
+                <span className="mono">After the call</span>
+                <b>A written quote</b>
+              </div>
+            </div>
+
+            <div className="thanks-actions">
+              <Pill to="/works">See recent work</Pill>
+              <Link className="uline" to="/about">About me</Link>
+              <Link className="uline" to="/">Back to home</Link>
+              <button
+                type="button"
+                className="uline thanks-reset"
+                onClick={() => setSubmitted(null)}
+              >
+                Send another
+              </button>
+            </div>
+          </div>
+
+          <div className="thanks-photo">
+            <img src={asset(profile.about)} alt="Aman Mishra" />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="wrap inner">
       <div className="contact">
@@ -388,7 +461,7 @@ export function Contact() {
           </div>
         </div>
         <div>
-          <Enquiry />
+          <Enquiry onSent={(draft) => setSubmitted(draft)} />
 
         </div>
       </div>
