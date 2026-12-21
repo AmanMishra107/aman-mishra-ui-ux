@@ -177,6 +177,9 @@ export function Privacy() {
   const { hash } = useLocation()
   const navigate = useNavigate()
   const [tab, setTab] = useState<'privacy' | 'terms'>(hash === '#terms' ? 'terms' : 'privacy')
+  useEffect(() => {
+    setTab(hash === '#terms' ? 'terms' : 'privacy')
+  }, [hash])
   const sections = tab === 'privacy' ? privacySections : termsSections
   const [active, setActive] = useState(sections[0].id)
 

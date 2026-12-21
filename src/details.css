@@ -3795,6 +3795,24 @@ main {
 /* ==========================================================================
    Privacy Policy / Terms page (/privacy) & Full-page Thank You confirmation
    ========================================================================== */
+.footer-bottom {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 30px);
+  flex-wrap: wrap;
+}
+
+.footer-legal-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .footer-legal {
   color: inherit;
   text-decoration: underline;

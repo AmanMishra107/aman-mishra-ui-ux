@@ -344,24 +344,30 @@ export function Footer() {
         </nav>
       </div>
       <Fit footer />
-      <div className="flex">
+      <div className="flex footer-bottom">
         <span className="footer-copy">
-          © {new Date().getFullYear()} Aman Mishra · <Link className="footer-legal" to="/privacy">Privacy</Link>
+          © {new Date().getFullYear()} Aman Mishra
         </span>
-        <button
-          onClick={() => {
-            window.scrollTo({
-              top: 0,
-              behavior: matchMedia('(prefers-reduced-motion:reduce)').matches
-                ? 'instant'
-                : 'smooth',
-            })
-            document.getElementById('main')?.focus({ preventScroll: true })
-          }}
-        >
-          Back to top
-          <Disc />
-        </button>
+        <div className="footer-bottom-right">
+          <div className="footer-legal-links">
+            <Link className="footer-legal" to="/privacy">Privacy</Link>
+            <Link className="footer-legal" to="/privacy#terms">Terms</Link>
+          </div>
+          <button
+            onClick={() => {
+              window.scrollTo({
+                top: 0,
+                behavior: matchMedia('(prefers-reduced-motion:reduce)').matches
+                  ? 'instant'
+                  : 'smooth',
+              })
+              document.getElementById('main')?.focus({ preventScroll: true })
+            }}
+          >
+            Back to top
+            <Disc />
+          </button>
+        </div>
       </div>
     </footer>
   )
