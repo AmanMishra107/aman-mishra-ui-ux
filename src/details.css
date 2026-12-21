@@ -16,7 +16,7 @@ body {
   color: white;
   padding: 26px var(--gap);
   background: var(--ink);
-  animation: lift .58s var(--ease) 2.42s both;
+  animation: lift .54s var(--ease) 1.46s both;
 }
 
 .opening .flex {
@@ -64,19 +64,19 @@ body {
 }
 
 .opening-name span {
-  animation: up .78s var(--ease) backwards
+  animation: up .62s var(--ease) backwards
 }
 
 .opening-name span:nth-child(2) {
-  animation-delay: 110ms
+  animation-delay: 75ms
 }
 
 .opening-name span:nth-child(3) {
-  animation-delay: 220ms
+  animation-delay: 150ms
 }
 
 .opening-name span:nth-child(4) {
-  animation-delay: 330ms
+  animation-delay: 225ms
 }
 
 @keyframes lift {
@@ -91,26 +91,26 @@ body {
 }
 
 .enter .bigName strong span {
-  animation-delay: calc(2.38s + var(--i)*55ms)
+  animation-delay: calc(1.42s + var(--i)*50ms)
 }
 
 .enter .stage>.art {
-  animation-delay: 2.46s
+  animation-delay: 1.5s
 }
 
 .enter .rail {
-  animation-delay: 2.48s
+  animation-delay: 1.52s
 }
 
 .enter .stage .brand,
 .enter .lower,
 .enter .intro,
 .enter .cv {
-  animation-delay: 2.86s
+  animation-delay: 1.88s
 }
 
 .enter .bigName>span {
-  animation-delay: 3.05s
+  animation-delay: 2.08s
 }
 
 .bigName strong {

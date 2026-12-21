@@ -16,7 +16,7 @@ export function Opening() {
     if (reduced.matches || scrollY) { finish(); return }
     const start = performance.now()
     const tick = (t:number) => {
-      const pct = Math.max(0, Math.min(1,(t-start)/2460))
+      const pct = Math.max(0, Math.min(1,(t-start)/1480))
       const word = pct < .45 ? 'DESIGN' : pct < .82 ? 'BUILD' : 'READY'
       label.textContent = word
       progress.textContent = String(Math.round(pct * 100)).padStart(3,'0')
