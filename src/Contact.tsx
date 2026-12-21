@@ -2,7 +2,6 @@ import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { services, profile, two, asset } from './data'
 import { Out, Disc, Pill, LiveClock } from './ui'
-import { ThanksArt } from './Details'
 import { initial, validate, briefText, copyBrief, review, type Issues, type Draft } from './enquiry'
 const steps = ['Services', 'Scope', 'Details', 'Review']
 const questions = [
@@ -494,7 +493,10 @@ export function Contact() {
           </div>
 
           <div className="thanks-photo">
-            <ThanksArt />
+            <img
+              src={asset('portfolio/thanks-pattern.jpg')}
+              alt="Abstract architectural wave pattern in charcoal, warm cream, and vermilion orange"
+            />
           </div>
         </div>
       </div>

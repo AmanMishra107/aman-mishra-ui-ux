@@ -4101,92 +4101,21 @@ main {
   border-radius: 22px;
   overflow: hidden;
   aspect-ratio: 1 / 1.04;
-  background: #0e0e0e;
-  box-shadow: 0 28px 60px -24px rgba(14, 14, 14, 0.35);
+  background: #e6e2da;
+  border: 1px solid var(--line);
+  box-shadow: 0 28px 60px -28px rgba(14, 14, 14, 0.25);
 }
 
-.thanksArt {
+.thanks-photo img {
   width: 100%;
   height: 100%;
-}
-
-.thanksArt svg {
-  width: 100%;
-  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 1.2s var(--ease);
 }
 
-.thanksArt .ta-card-back {
-  animation: taBobBack 6s ease-in-out infinite;
-}
-
-.thanksArt .ta-card-front {
-  animation: taBobFront 5.2s ease-in-out infinite;
-}
-
-.thanksArt .ta-plane {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: taPlaneFloat 4.2s ease-in-out infinite;
-}
-
-.thanksArt .ta-trail {
-  animation: taDash 10s linear infinite;
-}
-
-.thanksArt .ta-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: taRing 3.4s cubic-bezier(.16, 1, .3, 1) infinite;
-}
-
-.thanksArt .ta-ring-2 {
-  animation-delay: 1.7s;
-}
-
-.thanksArt .ta-live {
-  animation: availBlink 1.8s ease-in-out infinite;
-}
-
-@keyframes taBobBack {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-@keyframes taBobFront {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
-
-@keyframes taPlaneFloat {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(5px, -8px); }
-}
-
-@keyframes taDash {
-  to { stroke-dashoffset: -120; }
-}
-
-@keyframes taRing {
-  0% { transform: scale(.65); opacity: .78; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .thanksArt .ta-card-back,
-  .thanksArt .ta-card-front,
-  .thanksArt .ta-plane,
-  .thanksArt .ta-trail,
-  .thanksArt .ta-ring,
-  .thanksArt .ta-live {
-    animation: none;
-  }
-
-  .thanksArt .ta-dot,
-  .thanksArt .ta-ring {
-    display: none;
-  }
+.thanks-photo:hover img {
+  transform: scale(1.04);
 }
 
 @media (max-width: 1023px) {
