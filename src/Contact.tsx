@@ -422,6 +422,73 @@ function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
     </form>
   )
 }
+const nextSteps = [
+  ['Review the brief', 'Check the scope, timing and contact details. You can still edit each answer.'],
+  ['Share it with me', 'Send the brief straight from the review step, or copy it to share by email.'],
+  ['Agree on a first step', 'We can discuss the main user flow, the screens you need and where to begin.'],
+]
+
+function NextTimeline() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [progress, setProgress] = useState(0.58)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduce.matches) {
+      setProgress(0.58)
+      return
+    }
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const rect = el.getBoundingClientRect()
+      const start = innerHeight * 0.82
+      const end = innerHeight * 0.34
+      const raw = (start - rect.top) / Math.max(1, rect.height + start - end - 60)
+      const clamped = Math.max(0.08, Math.min(1, raw))
+      setProgress(clamped)
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+
+  return (
+    <div
+      ref={ref}
+      className="next-timeline"
+      style={{ '--tl-progress': progress.toFixed(3) } as React.CSSProperties}
+    >
+      <span className="tl-rail" aria-hidden="true">
+        <span className="tl-fill" />
+      </span>
+      {nextSteps.map(([name, description], i) => {
+        const threshold = i === 0 ? 0 : i === 1 ? 0.36 : 0.72
+        const reached = progress >= threshold
+        return (
+          <article key={name} className={reached ? 'reached' : ''}>
+            <span className="tl-node" aria-hidden="true" />
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
 export function Contact() {
   const [submitted, setSubmitted] = useState<Draft | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -540,11 +607,7 @@ export function Contact() {
         <img loading="lazy" src={asset(profile.about)} alt="Aman Mishra" />
         <div>
           <h2 data-rise>What happens next</h2>
-          {[
-            ['Review the brief','Check the scope, timing and contact details. You can still edit each answer.'],
-            ['Share it with me',profile.email ? 'Open the draft in your email app and send it when you’re ready.' : 'Copy your brief and send it to me in a Behance message. Include a link to any existing design.'],
-            ['Agree on a first step','We can discuss the main user flow, the screens you need and where to begin.'],
-          ].map(([name,description],i)=><article key={name}><span className="mono">{two(i+1)}</span><div><h3>{name}</h3><p>{description}</p></div></article>)}
+          <NextTimeline />
         </div>
       </section>
     </div>
