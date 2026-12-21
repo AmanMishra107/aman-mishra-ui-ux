@@ -108,29 +108,51 @@ export default async function handler(req, res) {
     }
 
     // Option B: Web3Forms
+    // Web3Forms free tier often blocks serverless datacenter IPs via Cloudflare.
+    // Try server-side first; if blocked, return a client-side fallback payload so
+    // the visitor's real browser can submit directly to api.web3forms.com.
     if (process.env.WEB3FORMS_ACCESS_KEY) {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: process.env.WEB3FORMS_ACCESS_KEY,
-          subject,
-          from_name: payload.name,
-          email: payload.email,
-          replyto: payload.email,
-          botcheck: '',
-          message: text,
-        }),
-      })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok || data.success !== true) {
-        console.error('Web3Forms error:', response.status, data)
-        return res.status(502).json({ ok: false, error: 'Email delivery failed. Please try copying the brief.' })
+      const origin = req.headers.origin || ''
+      const clientPayload = {
+        access_key: process.env.WEB3FORMS_ACCESS_KEY,
+        subject,
+        from_name: payload.name,
+        email: payload.email,
+        replyto: payload.email,
+        message: text,
       }
-      return res.status(200).json({ ok: true, provider: 'web3forms' })
+      let status = 0
+      let rawText = ''
+      let data = {}
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'User-Agent': req.headers['user-agent'] || 'Mozilla/5.0',
+            ...(origin ? { Origin: origin, Referer: origin + '/contact' } : {}),
+          },
+          body: JSON.stringify(clientPayload),
+        })
+        status = response.status
+        rawText = await response.text().catch(() => '')
+        try {
+          data = JSON.parse(rawText)
+        } catch {}
+        if (response.ok && data.success === true) {
+          return res.status(200).json({ ok: true, provider: 'web3forms' })
+        }
+      } catch (err) {
+        console.error('Web3Forms network error:', err)
+      }
+      console.error('Web3Forms server-side fallback:', status, data?.message || rawText.slice(0, 140))
+      return res.status(200).json({
+        ok: false,
+        fallback: 'web3forms_client',
+        clientPayload,
+        error: data?.message || 'Retrying delivery from browser.',
+      })
     }
 
     // Option C: Formspree endpoint

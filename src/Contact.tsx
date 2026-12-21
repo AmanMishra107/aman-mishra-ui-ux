@@ -143,7 +143,42 @@ function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...d, company }),
       })
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; code?: string }
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean
+        error?: string
+        code?: string
+        fallback?: string
+        clientPayload?: Record<string, string>
+      }
+      // If Web3Forms blocked Vercel's serverless IP, submit directly from the visitor's browser.
+      if (!data.ok && data.fallback === 'web3forms_client' && data.clientPayload) {
+        const directRes = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(data.clientPayload),
+        })
+        const directData = (await directRes.json().catch(() => ({}))) as {
+          success?: boolean
+          message?: string
+        }
+        if (!directRes.ok || directData.success !== true) {
+          setStatusTone('error')
+          setStatus(
+            directData.message
+              ? `Email delivery failed (${directData.message}). Please try copying the brief.`
+              : 'Email delivery failed. Please try copying the brief.',
+          )
+          return
+        }
+        try {
+          sessionStorage.removeItem(DRAFT_KEY)
+        } catch {}
+        onSent(d)
+        return
+      }
       if (!res.ok || !data.ok) {
         setStatusTone('error')
         setStatus(
