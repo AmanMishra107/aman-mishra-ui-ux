@@ -347,7 +347,8 @@ footer .mono {
   margin: 0 1px;
 }
 .pill:hover .disc svg,
-.hello:hover svg,
+.hello .disc:hover svg,
+.hello:focus-visible .disc svg,
 .current .disc svg {
   translate: 3px;
 }
