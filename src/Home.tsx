@@ -6,6 +6,7 @@ import { Brand, MenuButton } from './chrome'
 import { Help, Process } from './Services'
 import { Selected } from './Work'
 import { Kite, Opening, Thread, ResumePulse } from './Details'
+import { KindWords } from './GlobeTestimonials'
 import { PhotoTrail } from './PhotoTrail'
 let opening = true
 function Poster() {
@@ -497,6 +498,7 @@ export function Home() {
         <Process />
         <Profile />
         <Resume />
+        <KindWords />
         <FAQ />
         <Close />
       </div>

@@ -398,12 +398,22 @@ export function Cursor() {
             : ''
       if (!id) frame()
     }
-    const refresh = () => {
+    let refreshRaf = 0
+    let lastCls = ''
+    const runRefresh = () => {
+      refreshRaf = 0
       if (el.hidden) return
       const t = document.elementFromPoint(x, y)
       if (!t || t.closest('input,select,textarea,label,dialog')) { hide(); return }
-      el.className = t.closest('.caseLink') ? 'caseDot' : t.closest('button,a,summary') ?
+      const cls = t.closest('.caseLink') ? 'caseDot' : t.closest('button,a,summary') ?
         'linkDot' : t.closest('.dark,.stage,.cover,footer') ? 'lightDot' : ''
+      if (cls !== lastCls) {
+        lastCls = cls
+        el.className = cls
+      }
+    }
+    const refresh = () => {
+      if (!el.hidden && !refreshRaf) refreshRaf = requestAnimationFrame(runRefresh)
     }
     window.addEventListener('scroll', refresh, { passive: true })
     document.addEventListener('keydown', hide)
@@ -414,6 +424,7 @@ export function Cursor() {
     return () => {
       hide()
       cancelAnimationFrame(id)
+      cancelAnimationFrame(refreshRaf)
       window.removeEventListener('scroll', refresh)
       document.removeEventListener('keydown', hide)
       document.removeEventListener('pointermove', move)

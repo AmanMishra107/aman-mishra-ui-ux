@@ -16,6 +16,7 @@
     "@fontsource-variable/martian-mono": "^5.2.5",
     "@fontsource-variable/mona-sans": "^5.2.5",
     "@fontsource-variable/spline-sans-mono": "^5.2.5",
+    "cobe": "^2.2.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.0"

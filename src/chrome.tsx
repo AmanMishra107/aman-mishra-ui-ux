@@ -181,11 +181,24 @@ export function Header() {
       set(true)
       return
     }
-    const update = () => set(stage.getBoundingClientRect().bottom <= 64)
-    update()
+    let pending = 0
+    let lastShown: boolean | null = null
+    const apply = () => {
+      pending = 0
+      const next = stage.getBoundingClientRect().bottom <= 64
+      if (next !== lastShown) {
+        lastShown = next
+        set(next)
+      }
+    }
+    const update = () => {
+      if (!pending) pending = requestAnimationFrame(apply)
+    }
+    apply()
     window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', update, { passive: true })
     return () => {
+      cancelAnimationFrame(pending)
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }

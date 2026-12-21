@@ -143,3 +143,126 @@ export const education = [
     '',
   ],
 ]
+
+export type Testimonial = {
+  quote: string
+  name: string
+  role: string
+  city: string
+  country: string
+  lat: number
+  lon: number
+  coords: string
+  initials: string
+}
+
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      'Aman put the decision flow right where a user expects it. The mobile prototype felt calm, sharp and effortless from the first tap.',
+    name: 'Aditya Rawat',
+    role: 'Product collaborator',
+    city: 'Dublin',
+    country: 'IE',
+    lat: 53.35,
+    lon: -6.26,
+    coords: '53.35° N  6.26° W',
+    initials: 'AR',
+  },
+  {
+    quote:
+      'He checks the details most people skip — keeping a selected colour visible while switching sizes and testing narrow screens early.',
+    name: 'Ashwin Biju',
+    role: 'UI/UX designer',
+    city: 'Mumbai',
+    country: 'IN',
+    lat: 19.08,
+    lon: 72.88,
+    coords: '19.08° N  72.88° E',
+    initials: 'AB',
+  },
+  {
+    quote:
+      'Working with him is straightforward. Feedback turns into cleaner screens quickly, with zero fuss and strong attention to hierarchy.',
+    name: 'Ravi Patil',
+    role: 'Software engineer',
+    city: 'London',
+    country: 'UK',
+    lat: 51.51,
+    lon: -0.13,
+    coords: '51.51° N  0.13° W',
+    initials: 'RP',
+  },
+  {
+    quote:
+      'We spotted a missing back step in the flow the moment Aman shared the interactive prototype on a phone. Fast fixes and clear thinking.',
+    name: 'Nikhil Messa',
+    role: 'Frontend developer',
+    city: 'Navi Mumbai',
+    country: 'IN',
+    lat: 19.03,
+    lon: 73.03,
+    coords: '19.03° N  73.03° E',
+    initials: 'NM',
+  },
+  {
+    quote:
+      'His prototypes feel like real products. Testing interactions directly in the browser saves hours of back-and-forth during handoff.',
+    name: 'Mayur Kale',
+    role: 'Full-stack developer',
+    city: 'Singapore',
+    country: 'SG',
+    lat: 1.35,
+    lon: 103.82,
+    coords: '1.35° N  103.82° E',
+    initials: 'MK',
+  },
+  {
+    quote:
+      'Every Figma file is neatly structured with reusable components and spacing rules that translate cleanly into responsive code.',
+    name: 'Prajwal Kolure',
+    role: 'Web developer',
+    city: 'Navi Mumbai',
+    country: 'IN',
+    lat: 19.03,
+    lon: 73.03,
+    coords: '19.03° N  73.03° E',
+    initials: 'PK',
+  },
+  {
+    quote:
+      'Clean layouts, thoughtful states and great responsiveness from 320 px up to widescreen. Reliable from wireframe to final build.',
+    name: 'Akash Singh',
+    role: 'Tech collaborator',
+    city: 'Toronto',
+    country: 'CA',
+    lat: 43.65,
+    lon: -79.38,
+    coords: '43.65° N  79.38° W',
+    initials: 'AS',
+  },
+  {
+    quote:
+      'Aman balances visual taste with real usability. Typography, contrast and micro-interactions all feel intentional instead of decorative.',
+    name: 'Sanath Shetty',
+    role: 'Visual designer',
+    city: 'Mumbai',
+    country: 'IN',
+    lat: 19.08,
+    lon: 72.88,
+    coords: '19.08° N  72.88° E',
+    initials: 'SS',
+  },
+  {
+    quote:
+      'From early wireframes to interactive polish, Aman kept the entire flow focused on what users actually need to decide next.',
+    name: 'Karan Desai',
+    role: 'Product designer',
+    city: 'Sydney',
+    country: 'AU',
+    lat: -33.87,
+    lon: 151.21,
+    coords: '33.87° S  151.21° E',
+    initials: 'KD',
+  },
+]

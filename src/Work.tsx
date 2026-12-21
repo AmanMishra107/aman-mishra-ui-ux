@@ -101,7 +101,7 @@ function useStack() {
 function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
     <article id={p === frontend[0] ? "frontend-projects" : undefined}>
-      <div className={'surface ' + p.theme + (index === 1 ? ' dark' : '')}>
+      <div className={'surface ' + p.theme + (index % 2 === 1 ? ' dark' : '')}>
         <div className="copy">
           <div className="flex mono">
             <span>

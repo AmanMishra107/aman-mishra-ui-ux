@@ -68,11 +68,14 @@ function Layout() {
     last.current = pathname
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     const intro = document.querySelector<HTMLElement>('.introBlock')
+    const bio = document.querySelector<HTMLElement>('.bio')
     const closing = document.querySelector<HTMLElement>('.close')
     let frame = 0
     let introVisible = Boolean(intro)
+    let bioVisible = Boolean(bio)
     let closingVisible = Boolean(closing)
     let lastRead = -1
+    let lastBioZoom = -1
     let lastReveal = -1
     function draw() {
       frame = 0
@@ -83,6 +86,16 @@ function Layout() {
         if (next !== lastRead) {
           lastRead = next
           intro.style.setProperty('--read', String(next))
+        }
+      }
+      if (bio && bioVisible) {
+        const rect = bio.getBoundingClientRect()
+        const p = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)))
+        const zoom = Math.round((1 + Math.sin(p * Math.PI) * 0.12) * 1000) / 1000
+        const next = reduce.matches ? 1 : zoom
+        if (next !== lastBioZoom) {
+          lastBioZoom = next
+          bio.style.setProperty('--bio-zoom', String(next))
         }
       }
       if (closing && closingVisible) {
@@ -100,6 +113,7 @@ function Layout() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.target === intro) introVisible = entry.isIntersecting
+          if (entry.target === bio) bioVisible = entry.isIntersecting
           if (entry.target === closing) closingVisible = entry.isIntersecting
         })
         schedule()
@@ -107,52 +121,68 @@ function Layout() {
       { rootMargin: '120px 0px' },
     )
     if (intro) sectionObserver.observe(intro)
+    if (bio) sectionObserver.observe(bio)
     if (closing) sectionObserver.observe(closing)
     draw()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule, { passive: true })
     reduce.addEventListener('change', schedule)
 
-    // Buttery smooth wheel inertia for discrete mouse wheels (leaves trackpads & touch untouched).
+    // Frame-rate-independent inertial wheel smoothing (consistent feel across 60Hz–240Hz; leaves trackpads & touch native).
     let wheelRaf = 0
+    let lastTime = 0
     let targetY = window.scrollY
     let currentY = window.scrollY
     let smoothing = false
+    let maxY = Math.max(0, document.documentElement.scrollHeight - innerHeight)
+    const syncMaxY = () => {
+      maxY = Math.max(0, document.documentElement.scrollHeight - innerHeight)
+      if (targetY > maxY) targetY = maxY
+    }
+    const roScroll = new ResizeObserver(syncMaxY)
+    roScroll.observe(document.documentElement)
     const stopSmooth = () => {
       if (wheelRaf) cancelAnimationFrame(wheelRaf)
       wheelRaf = 0
+      lastTime = 0
       smoothing = false
     }
-    const stepWheel = () => {
+    const stepWheel = (now: number) => {
+      const dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)) : 1 / 60
+      lastTime = now
       const diff = targetY - currentY
-      if (Math.abs(diff) < 0.6) {
+      if (Math.abs(diff) < 0.15) {
+        currentY = targetY
         window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior })
         stopSmooth()
         return
       }
-      currentY += diff * 0.14
+      // Exponential damping gives silky, zero-jitter deceleration independent of refresh rate.
+      const factor = 1 - Math.exp(-8.5 * dt)
+      currentY += diff * factor
       window.scrollTo({ top: currentY, behavior: 'instant' as ScrollBehavior })
       wheelRaf = requestAnimationFrame(stepWheel)
     }
     const onWheel = (e: WheelEvent) => {
       if (reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey) return
-      // Skip smooth trackpad micro-deltas and inner scrollable containers.
+      // Keep trackpad micro-deltas and inner scrollable panes native.
       const absY = Math.abs(e.deltaY)
-      if (absY < 28 && e.deltaMode === 0) {
+      if (absY < 24 && e.deltaMode === 0) {
         stopSmooth()
         return
       }
       const el = e.target as HTMLElement | null
-      if (el?.closest('dialog, textarea, select, [role="listbox"], .read.zoom, .viewer')) {
+      if (el?.closest('dialog, textarea, select, [role="listbox"], .read.zoom, .viewer, .kw-feed')) {
         stopSmooth()
         return
       }
-      const maxY = Math.max(0, document.documentElement.scrollHeight - innerHeight)
+      syncMaxY()
       if (maxY <= 0) return
       e.preventDefault()
       if (!smoothing) {
         currentY = window.scrollY
         targetY = window.scrollY
+        lastTime = 0
         smoothing = true
       }
       const scale = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1
@@ -163,6 +193,7 @@ function Layout() {
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('pointerdown', onManual, { passive: true })
     window.addEventListener('keydown', onManual, { passive: true })
+    window.addEventListener('resize', syncMaxY, { passive: true })
 
     const observer = new IntersectionObserver(
       (entries) =>
@@ -180,10 +211,12 @@ function Layout() {
     return () => {
       observer.disconnect()
       sectionObserver.disconnect()
+      roScroll.disconnect()
       stopSmooth()
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('pointerdown', onManual)
       window.removeEventListener('keydown', onManual)
+      window.removeEventListener('resize', syncMaxY)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       reduce.removeEventListener('change', schedule)
