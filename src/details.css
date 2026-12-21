@@ -3380,7 +3380,7 @@ main {
 
 /* Keep the bold footer CTA crisp on one line across desktop */
 .hello {
-  display: inline-flex;
+  display: flex;
   width: fit-content;
   font-size: clamp(2rem, 4.2vw, 4.8rem);
   overflow-wrap: anywhere;
