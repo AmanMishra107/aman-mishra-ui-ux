@@ -26,6 +26,7 @@ const server = createServer(async (req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) return res.writeHead(405).end()
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    if (path.includes('\0')) return res.writeHead(400).end()
     const route = !extname(path)
     let file = resolve(base, '.' + path + (route ? '/index.html' : ''))
     if (!file.startsWith(base + sep)) return res.writeHead(404).end()
@@ -44,6 +45,10 @@ const server = createServer(async (req, res) => {
       'Content-Type': type,
       'Content-Length': body.length,
       'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+      'Cross-Origin-Opener-Policy': 'same-origin',
       'Cache-Control': 'no-cache',
     })
     res.end(req.method === 'HEAD' ? undefined : body)

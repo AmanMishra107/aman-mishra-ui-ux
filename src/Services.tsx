@@ -166,8 +166,6 @@ const groups = {
     'CSS',
     'Tailwind CSS',
     'JavaScript',
-    'Functional testing',
-    'Regression testing',
   ],
 }
 

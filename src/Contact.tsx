@@ -52,15 +52,38 @@ function ProjectPicker({value,select,invalid}:{value:string;select:(v:string)=>v
 }
 const DRAFT_KEY = 'amanEnquiryDraft'
 
+function strField(value: unknown, fallback = '', max = 2000): string {
+  return typeof value === 'string' ? value.slice(0, max) : fallback
+}
+
 function loadDraft(): { d: Draft; step: number; max: number } {
   try {
     const raw = sessionStorage.getItem(DRAFT_KEY)
-    if (raw) {
-      const parsed = JSON.parse(raw) as { d?: Partial<Draft>; step?: number; max?: number }
-      if (parsed && typeof parsed === 'object' && parsed.d) {
-        const s = typeof parsed.step === 'number' ? Math.max(0, Math.min(3, parsed.step)) : 0
-        const m = typeof parsed.max === 'number' ? Math.max(s, Math.min(3, parsed.max)) : s
-        return { d: { ...initial, ...parsed.d }, step: s, max: m }
+    if (raw && raw.length < 20000) {
+      const parsed = JSON.parse(raw) as { d?: Record<string, unknown>; step?: unknown; max?: unknown }
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.d && typeof parsed.d === 'object' && !Array.isArray(parsed.d)) {
+        const pd = parsed.d
+        const safeServices = Array.isArray(pd.services)
+          ? pd.services.filter((x): x is string => typeof x === 'string').slice(0, 10).map((x) => x.slice(0, 80))
+          : initial.services
+        const d: Draft = {
+          services: safeServices,
+          project: strField(pd.project, initial.project, 120),
+          budget: strField(pd.budget, initial.budget, 120),
+          launch: strField(pd.launch, initial.launch, 120),
+          name: strField(pd.name, initial.name, 120),
+          email: strField(pd.email, initial.email, 180),
+          country: strField(pd.country, initial.country, 120),
+          website: strField(pd.website, initial.website, 240),
+          brief: strField(pd.brief, initial.brief, 2000),
+        }
+        const s = typeof parsed.step === 'number' && Number.isFinite(parsed.step)
+          ? Math.max(0, Math.min(3, Math.trunc(parsed.step)))
+          : 0
+        const m = typeof parsed.max === 'number' && Number.isFinite(parsed.max)
+          ? Math.max(s, Math.min(3, Math.trunc(parsed.max)))
+          : s
+        return { d, step: s, max: m }
       }
     }
   } catch {}
