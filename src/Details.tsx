@@ -16,8 +16,8 @@ export function Opening() {
     if (reduced.matches || scrollY) { finish(); return }
     const start = performance.now()
     const tick = (t:number) => {
-      const pct = Math.max(0, Math.min(1,(t-start)/680))
-      const word = pct < .48 ? 'DESIGN' : pct < .8 ? 'BUILD' : 'READY'
+      const pct = Math.max(0, Math.min(1,(t-start)/2460))
+      const word = pct < .45 ? 'DESIGN' : pct < .82 ? 'BUILD' : 'READY'
       label.textContent = word
       progress.textContent = String(Math.round(pct * 100)).padStart(3,'0')
       el.style.setProperty('--amount', String(pct))
@@ -296,4 +296,200 @@ export function ResumePulse() {
     }
   }, [])
   return <canvas ref={ref} className="resumePulse" aria-hidden="true" />
+}
+
+export function QuoteMesh() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const host = canvas?.parentElement
+    if (!canvas || !host) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true
+    let mx = -999, my = -999, tx = -999, ty = -999, hover = 0, targetHover = 0
+
+    const fit = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      w = canvas.clientWidth || 420
+      h = canvas.clientHeight || 460
+      canvas.width = Math.max(1, Math.round(w * dpr))
+      canvas.height = Math.max(1, Math.round(h * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+
+    const draw = (t: number) => {
+      if (!w || !h) return
+      ctx.clearRect(0, 0, w, h)
+      const time = reduce.matches ? 1.4 : t * 0.00085
+      hover += (targetHover - hover) * 0.07
+      if (tx > -500) {
+        mx += (tx - mx) * 0.1
+        my += (ty - my) * 0.1
+      }
+
+      // Sculptural isometric wireframe mesh confined to the left column middle band
+      const cols = 22
+      const rows = 14
+      const pts: { x: number; y: number; e: number; fade: number }[][] = []
+
+      for (let r = 0; r < rows; r++) {
+        const v = r / (rows - 1) // 0 = back, 1 = front
+        const row: { x: number; y: number; e: number; fade: number }[] = []
+        for (let c = 0; c < cols; c++) {
+          const u = c / (cols - 1) // 0 = left, 1 = right
+
+          // Perspective-skewed diamond mesh plane
+          const px = (u - 0.5) * w * 1.12
+          const py = (v - 0.5) * h * 0.56
+          const baseX = w * 0.46 + px * (0.78 + v * 0.34) + (v - 0.5) * 44
+          const baseY = h * 0.54 + py + (u - 0.5) * 38
+
+          // Flowing multi-harmonic cloth/terrain wave
+          const wave1 = Math.sin(u * 4.4 - time * 1.5 + v * 2.1) * 0.55
+          const wave2 = Math.cos(v * 3.8 + time * 1.15 - u * 1.9) * 0.45
+          const ridge = Math.sin((u + v) * 3.6 - time * 1.8) * 0.35
+          let e = Math.max(0, Math.min(1, 0.5 + (wave1 + wave2 + ridge) * 0.42))
+
+          // Smooth cursor ripple
+          if (hover > 0.01 && mx > -500) {
+            const dist = Math.hypot(baseX - mx, baseY - my)
+            const pull = Math.exp(-(dist * dist) / (125 * 125)) * hover
+            e = Math.min(1, e + pull * 0.65)
+          }
+
+          // Edge fade so mesh dissolves organically into the black card
+          const edgeU = Math.sin(u * Math.PI)
+          const edgeV = Math.sin(v * Math.PI)
+          const fade = Math.pow(edgeU * edgeV, 0.55)
+
+          const lift = (e - 0.35) * 46 * (0.7 + v * 0.4)
+          row.push({ x: baseX, y: baseY - lift, e, fade })
+        }
+        pts.push(row)
+      }
+
+      // 1) Subtle cross-diagonal mesh chords (gives a true woven 3D mesh texture)
+      ctx.lineWidth = 0.7
+      for (let r = 0; r < rows - 1; r++) {
+        for (let c = 0; c < cols - 1; c++) {
+          const a = pts[r][c]
+          const b = pts[r + 1][c + 1]
+          const avgE = (a.e + b.e) * 0.5
+          const alpha = ((a.fade + b.fade) * 0.5) * (0.04 + avgE * 0.14)
+          if (alpha < 0.012) continue
+          ctx.beginPath()
+          ctx.moveTo(a.x, a.y)
+          ctx.lineTo(b.x, b.y)
+          ctx.strokeStyle = avgE > 0.62
+            ? `rgba(255, 77, 31, ${alpha.toFixed(3)})`
+            : `rgba(255, 250, 245, ${(alpha * 0.65).toFixed(3)})`
+          ctx.stroke()
+        }
+      }
+
+      // 2) Longitudinal mesh lines (columns)
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < rows - 1; r++) {
+          const a = pts[r][c]
+          const b = pts[r + 1][c]
+          const avgE = (a.e + b.e) * 0.5
+          const alpha = ((a.fade + b.fade) * 0.5) * (0.07 + avgE * 0.34)
+          if (alpha < 0.015) continue
+          ctx.beginPath()
+          ctx.moveTo(a.x, a.y)
+          ctx.lineTo(b.x, b.y)
+          ctx.strokeStyle = avgE > 0.58
+            ? `rgba(255, ${Math.round(77 + avgE * 48)}, 31, ${alpha.toFixed(3)})`
+            : `rgba(255, 250, 245, ${(alpha * 0.5).toFixed(3)})`
+          ctx.lineWidth = 0.65 + avgE * 0.7
+          ctx.stroke()
+        }
+      }
+
+      // 3) Latitudinal mesh lines (rows) — stronger vermilion ridges
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols - 1; c++) {
+          const a = pts[r][c]
+          const b = pts[r][c + 1]
+          const avgE = (a.e + b.e) * 0.5
+          const alpha = ((a.fade + b.fade) * 0.5) * (0.1 + avgE * 0.46)
+          if (alpha < 0.015) continue
+          ctx.beginPath()
+          ctx.moveTo(a.x, a.y)
+          ctx.lineTo(b.x, b.y)
+          ctx.strokeStyle = avgE > 0.55
+            ? `rgba(255, ${Math.round(77 + (avgE - 0.5) * 90)}, 31, ${alpha.toFixed(3)})`
+            : `rgba(255, 250, 245, ${(alpha * 0.55).toFixed(3)})`
+          ctx.lineWidth = 0.75 + avgE * 0.9
+          ctx.stroke()
+        }
+      }
+
+      // 4) Fine glowing vertices only on elevated mesh intersections
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const p = pts[r][c]
+          if (p.e < 0.58 || p.fade < 0.18) continue
+          const alpha = p.fade * Math.min(1, (p.e - 0.54) * 2.1)
+          const rad = 1.1 + (p.e - 0.55) * 2.8
+          ctx.beginPath()
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2)
+          ctx.fillStyle = p.e > 0.74
+            ? `rgba(255, 118, 60, ${alpha.toFixed(3)})`
+            : `rgba(255, 77, 31, ${(alpha * 0.85).toFixed(3)})`
+          ctx.fill()
+        }
+      }
+    }
+
+    const loop = (t: number) => {
+      draw(t)
+      if (visible && !reduce.matches) raf = requestAnimationFrame(loop)
+      else raf = 0
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect()
+      tx = e.clientX - r.left
+      ty = e.clientY - r.top
+      if (mx < -500) { mx = tx; my = ty }
+      targetHover = 1
+      if (reduce.matches) draw(0)
+    }
+    const onLeave = () => {
+      targetHover = 0
+    }
+
+    const ro = new ResizeObserver(() => {
+      fit()
+      draw(performance.now())
+    })
+    ro.observe(canvas)
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !reduce.matches && !raf) raf = requestAnimationFrame(loop)
+      if (!visible && raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }, { threshold: 0 })
+    io.observe(host)
+
+    host.addEventListener('pointermove', onMove, { passive: true })
+    host.addEventListener('pointerleave', onLeave)
+    fit()
+    draw(0)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      host.removeEventListener('pointermove', onMove)
+      host.removeEventListener('pointerleave', onLeave)
+    }
+  }, [])
+  return <canvas ref={ref} className="quoteMesh" aria-hidden="true" />
 }

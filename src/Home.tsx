@@ -505,9 +505,116 @@ export function Home() {
     </>
   )
 }
+const aboutStack = [
+  ['Figma', 'UI/UX'],
+  ['Framer', 'Web'],
+  ['Wix Studio', 'CMS'],
+  ['HTML', 'Markup'],
+  ['CSS', 'Layout'],
+  ['Tailwind CSS', 'System'],
+  ['JavaScript', 'Logic'],
+]
+
+const aboutValues = [
+  [
+    'Clarity. Every decision brings focus.',
+    'Layouts, words and motion that point visitors to what they came for.',
+  ],
+  [
+    'Precision. From layout to motion.',
+    'Spacing, type scale and hover states built to stay sharp on every screen.',
+  ],
+  [
+    'Purpose. Each choice supports a goal.',
+    'Flows and interactions shaped around the task a visitor came to finish.',
+  ],
+  [
+    'Performance. Fast, fluid, reliable.',
+    'Lightweight builds, smooth scroll and responsive checks from 320 px up.',
+  ],
+]
+
 export function About() {
+  const heroBandRef = useRef<HTMLDivElement>(null)
+  const valuesRef = useRef<HTMLElement>(null)
+
+  // Ultra-smooth damped scroll-linked expanding hero image (left mono text fades out as image expands to full width)
+  // + progressive word-by-word reveal on "What I hold to".
+  useEffect(() => {
+    const band = heroBandRef.current
+    const values = valuesRef.current
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const rows = values ? Array.from(values.querySelectorAll<HTMLElement>('.hold-row')) : []
+    let raf = 0
+    let last = 0
+    const range = () => Math.max(240, innerHeight * 0.48)
+    const getTarget = () =>
+      reduce.matches ? 1 : Math.max(0, Math.min(1, window.scrollY / range()))
+    let curExpand = getTarget()
+
+    const applyBand = (raw: number) => {
+      if (!band) return
+      const eased = 1 - Math.pow(1 - raw, 2.15)
+      band.style.setProperty('--expand', eased.toFixed(4))
+    }
+
+    const updateWords = () => {
+      rows.forEach((row) => {
+        const r = row.getBoundingClientRect()
+        const p = reduce.matches
+          ? 1
+          : Math.max(0, Math.min(1, (innerHeight * 0.88 - r.top) / (innerHeight * 0.34)))
+        row.style.setProperty('--hold-p', p.toFixed(3))
+        row.querySelectorAll<HTMLElement>('.hold-word').forEach((word, i, all) => {
+          const start = (i / all.length) * 0.72
+          const end = start + 0.32
+          const wp = Math.max(0, Math.min(1, (p - start) / (end - start)))
+          word.style.opacity = (0.2 + wp * 0.8).toFixed(3)
+        })
+      })
+    }
+
+    const tick = (now: number) => {
+      const dt = last ? Math.min(0.05, Math.max(0.001, (now - last) / 1000)) : 1 / 60
+      last = now
+      const target = getTarget()
+      const diff = target - curExpand
+      if (Math.abs(diff) < 0.0005) {
+        curExpand = target
+        applyBand(curExpand)
+        updateWords()
+        raf = 0
+        last = 0
+        return
+      }
+      // Silky frame-rate-independent exponential smoothing for the expanding image slide
+      const factor = 1 - Math.exp(-6.2 * dt)
+      curExpand += diff * factor
+      applyBand(curExpand)
+      updateWords()
+      raf = requestAnimationFrame(tick)
+    }
+
+    const schedule = () => {
+      if (!raf) {
+        last = 0
+        raf = requestAnimationFrame(tick)
+      }
+    }
+
+    applyBand(curExpand)
+    updateWords()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+
   return (
-    <div className="wrap inner">
+    <div className="wrap inner aboutPage">
       <section className="lead">
         <h1>I design in Figma. Then I try it in the browser.</h1>
         <div>
@@ -518,52 +625,80 @@ export function About() {
           <Pill to="/contact" tone="accent">Start a project</Pill>
         </div>
       </section>
-      <div className="about-lead" data-rise>
-        <div className="mono"><b>Aman Mishra</b><br />UI/UX designer and frontend developer<br /><LiveClock compact /><br /><br />{featured.length} Figma concepts<br />{projects.length - featured.length} frontend projects</div>
-        <Link to="/works/orvane" className="caseLink" aria-label="Explore ORVANE">
-          <img src={asset('portfolio/orvane/07-The-movement.webp')} alt="ORVANE movement detail and mobile specification sheet" />
-        </Link>
+
+      <div ref={heroBandRef} className="about-hero-band" style={{ '--expand': 0 } as React.CSSProperties}>
+        <div className="about-hero-meta mono">
+          <b>Aman Mishra</b>
+          <br />
+          UI/UX designer and frontend developer
+          <br />
+          <LiveClock compact />
+          <br />
+          <br />
+          {featured.length} Figma concepts
+          <br />
+          {projects.length - featured.length} frontend projects
+        </div>
+        <div className="about-hero-clip">
+          <img
+            src={asset('portfolio/about/hero-studio.jpg')}
+            alt="Aman Mishra designing a responsive website interface in Figma at his studio desk"
+          />
+        </div>
       </div>
-      <Profile full />
-      <section className="section">
-        <Heading title="Three principles" />
-        <div className="columns">
-          {[
-            [
-              'Keep the choice visible',
-              'ROVE keeps the colour visible while a runner checks their size.',
-            ],
-            [
-              'Make actions reversible',
-              'In Mora, people can change the seating choice from the final review.',
-            ],
-            [
-              'Check the smallest screen',
-              'I checked Tōne Orbit at 320 px to see whether the controls still fit.',
-            ],
-          ].map(([title, text]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
+
+      {/* Image 3: One person, start to finish */}
+      <section className="section about-story">
+        <h2 data-rise>
+          One person,<br />
+          start to finish
+        </h2>
+        <div className="about-story-body" data-rise>
+          <p className="about-story-lead">
+            I’m studying for my Master of Computer Applications at SIES College of Management Studies
+            and working across UI/UX design, web design and frontend development.
+          </p>
+          <p>
+            Every project starts with clear goals, your user flow and the smallest details that
+            actually change how a screen feels. Then I design every layout mobile first, build
+            interactive prototypes in Figma and test them straight in the browser.
+          </p>
+          <p>
+            From Framer and Wix Studio sites to clean HTML, CSS, Tailwind CSS and JavaScript, I
+            focus on keeping the work responsive, quick to load and easy to update.
+          </p>
+          <div className="about-stack-grid">
+            {aboutStack.map(([name, role]) => (
+              <div key={name}>
+                <b>{name}</b>
+                <span className="mono">{role}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Image 4: What I hold to (scroll-linked progressive word reveal) */}
+      <section ref={valuesRef} className="section about-values">
+        <div className="about-values-head">
+          <h2>What I hold to</h2>
+          <p>Four things every project has to get right before it goes live.</p>
+        </div>
+        <div className="hold-list">
+          {aboutValues.map(([title, note], i) => (
+            <div key={title} className="hold-row">
+              <span className="mono hold-num">0{i + 1} / 04</span>
+              <h3>
+                {title.split(' ').map((word, wi) => (
+                  <span key={wi} className="hold-word">{word} </span>
+                ))}
+              </h3>
+              <p className="hold-note">{note}</p>
             </div>
           ))}
         </div>
       </section>
-      <section className="section aboutBlock">
-        <Art p={projects.find(p => p.slug === 'rove')!} />
-        <div>
-          <span className="mono">ROVE / Fit guide</span>
-          <h2>A size change should only change the size.</h2>
-          <p>
-            In ROVE, I can choose Glacier / Volt, check a foot length of 27 cm and return to the
-            shoe in UK 8. The colour is exactly where I left it.
-          </p>
-          <Link className="uline" to="/works/rove">
-            Read the case study
-          </Link>
-        </div>
-      </section>
-      <Resume />
+
       <Close />
     </div>
   )

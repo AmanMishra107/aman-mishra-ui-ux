@@ -55,6 +55,17 @@ export const services = [
     project: 'mora',
     problem: 'Visitors want to change their seats without having to enter their reservation again.',
     output: 'A task map, wireframes, an editable review screen and a component library.',
+    timing: 'Weeks 1 to 2 of a typical project',
+    builtOn: 'Figma, user flows & components',
+    cta: 'Ask about UI/UX design',
+    deliverables: [
+      'User flows and task mapping',
+      'Low-fidelity wireframe structure',
+      'Component library and variants',
+      'Mobile-first layouts for every screen',
+      'Editable review and error states',
+      'Design handoff with clear spacing',
+    ],
   },
   {
     id: 'web',
@@ -64,6 +75,17 @@ export const services = [
     problem: 'A buyer comparing watch finishes needs the price and reference beside each edition, even on a phone.',
     output:
       'Page structure, typography, mobile and desktop layouts, and guidance for the widths between.',
+    timing: 'Weeks 2 to 3 of a typical project',
+    builtOn: 'Figma, Framer or Wix Studio',
+    cta: 'Ask about web design',
+    deliverables: [
+      'Sitemap and page hierarchy',
+      'Mobile-first responsive layouts',
+      'Type, colour and spacing system',
+      'Motion and interaction direction',
+      'Every state: hover, empty, error',
+      'Reviewed with you in the browser',
+    ],
   },
   {
     id: 'prototyping',
@@ -72,6 +94,17 @@ export const services = [
     project: 'tone-orbit',
     problem: 'Two audio controls on a single product page need to show the same playback position.',
     output: 'A flow for playing, pausing and resuming a sample, with a shared timeline for both controls.',
+    timing: 'Weeks 2 to 4 of a typical project',
+    builtOn: 'Figma interactive & browser code',
+    cta: 'Ask about prototyping',
+    deliverables: [
+      'Clickable multi-screen prototypes',
+      'Selection and toggle state logic',
+      'Scroll and micro-interaction tests',
+      'Real-device phone walkthroughs',
+      'Shared timeline or live totals',
+      'Ready-to-build interaction notes',
+    ],
   },
   {
     id: 'commerce',
@@ -81,6 +114,17 @@ export const services = [
     problem:
       'A shopper needs to see what a new size or delivery option will change before confirming.',
     output: 'A product selector, fit guide, shopping bag and order review with clear totals.',
+    timing: 'Weeks 3 to 5 of a typical project',
+    builtOn: 'Figma, Wix Studio & frontend code',
+    cta: 'Ask about e-commerce',
+    deliverables: [
+      'Product detail and variant selectors',
+      'Size and fit guides beside actions',
+      'Live cart and delivery calculations',
+      'Friction-free checkout flows',
+      'Order summary and empty states',
+      'Responsive shopping on small screens',
+    ],
   },
   {
     id: 'frontend',
@@ -91,6 +135,17 @@ export const services = [
       'Visitors need a way to inspect each training plan on a phone and get back to the overview.',
     output:
       'Responsive components, shared interaction logic, keyboard controls and regression checks.',
+    timing: 'Weeks 3 to 5 of a typical project',
+    builtOn: 'HTML, CSS, Tailwind & JavaScript',
+    cta: 'Ask about frontend',
+    deliverables: [
+      'Responsive build from approved design',
+      'Clean semantic HTML and CSS',
+      'Smooth scroll and state animations',
+      'Keyboard and accessibility checks',
+      'Forms and interactive controls',
+      'Performance polish and launch support',
+    ],
   },
   {
     id: 'design-qa',
@@ -99,6 +154,17 @@ export const services = [
     project: 'kirti-kunj',
     problem: 'Eight jewellery categories fit a desktop header. On a phone, visitors still need an easy way to find a piece and close the menu.',
     output: 'A review of responsive layouts, keyboard access and menu states, with issues and fixes grouped by screen.',
+    timing: 'Week 5 to launch day',
+    builtOn: 'DevTools, real phones & Figma',
+    cta: 'Ask about design QA',
+    deliverables: [
+      'Breakpoint checks from 320 px up',
+      'Menu, drawer and focus state audit',
+      'Typography and contrast verification',
+      'Tap-target and mobile usability pass',
+      'Edge-case empty and error checks',
+      'Grouped issue list with quick fixes',
+    ],
   },
 ]
 export const related = (i: number) =>
