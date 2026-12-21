@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { services, profile, two, asset } from './data'
 import { Out, Disc, Pill, LiveClock } from './ui'
+import { ThanksArt } from './Details'
 import { initial, validate, briefText, copyBrief, review, type Issues, type Draft } from './enquiry'
 const steps = ['Services', 'Scope', 'Details', 'Review']
 const questions = [
@@ -50,10 +51,28 @@ function ProjectPicker({value,select,invalid}:{value:string;select:(v:string)=>v
     </div>
   </div>
 }
+const DRAFT_KEY = 'amanEnquiryDraft'
+
+function loadDraft(): { d: Draft; step: number; max: number } {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw) as { d?: Partial<Draft>; step?: number; max?: number }
+      if (parsed && typeof parsed === 'object' && parsed.d) {
+        const s = typeof parsed.step === 'number' ? Math.max(0, Math.min(3, parsed.step)) : 0
+        const m = typeof parsed.max === 'number' ? Math.max(s, Math.min(3, parsed.max)) : s
+        return { d: { ...initial, ...parsed.d }, step: s, max: m }
+      }
+    }
+  } catch {}
+  return { d: initial, step: 0, max: 0 }
+}
+
 function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
-  const [d, change] = useState(initial),
-    [step, setStep] = useState(0),
-    [max, visited] = useState(0),
+  const [saved] = useState(loadDraft)
+  const [d, change] = useState<Draft>(saved.d),
+    [step, setStep] = useState(saved.step),
+    [max, visited] = useState(saved.max),
     [issues, show] = useState<Issues>({}),
     [status, setStatus] = useState(''),
     [statusTone, setStatusTone] = useState<'info' | 'error' | 'ok'>('info'),
@@ -63,6 +82,14 @@ function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
   const form = useRef<HTMLFormElement>(null),
     focus = useRef(false)
   const text = briefText(d)
+
+  // Persist draft in sessionStorage so opening Privacy Policy and pressing Back keeps every answer & step.
+  useEffect(() => {
+    if (sent) return
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ d, step, max }))
+    } catch {}
+  }, [d, step, max, sent])
   function update<K extends keyof Draft>(key: K, value: Draft[K]) {
     change((prev) => ({ ...prev, [key]: value }))
     show((prev) => ({ ...prev, [key]: undefined }))
@@ -126,6 +153,9 @@ function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
         )
         return
       }
+      try {
+        sessionStorage.removeItem(DRAFT_KEY)
+      } catch {}
       onSent(d)
       return
     } catch {
@@ -136,6 +166,9 @@ function Enquiry({ onSent }: { onSent: (draft: Draft) => void }) {
     }
   }
   const resetForm = () => {
+    try {
+      sessionStorage.removeItem(DRAFT_KEY)
+    } catch {}
     change(initial)
     setStep(0)
     visited(0)
@@ -367,7 +400,8 @@ export function Contact() {
   }, [submitted])
 
   if (submitted) {
-    const firstName = submitted.name.trim().split(/\s+/)[0] || submitted.name.trim()
+    const rawFirst = submitted.name.trim().split(/\s+/)[0] || submitted.name.trim()
+    const firstName = rawFirst ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1) : 'friend'
     return (
       <div className="wrap inner thanks-page">
         <div className="thanks-grid">
@@ -425,7 +459,7 @@ export function Contact() {
           </div>
 
           <div className="thanks-photo">
-            <img src={asset(profile.about)} alt="Aman Mishra" />
+            <ThanksArt />
           </div>
         </div>
       </div>
