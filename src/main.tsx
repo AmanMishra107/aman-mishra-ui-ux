@@ -23,26 +23,27 @@ import './pages.css'
 import './details.css'
 import './mockups.css'
 import './form.css'
+const SITE_URL = 'https://aman-mishra-ui-ux.vercel.app'
 const meta: Record<string, string[]> = {
   '/': [
-    'Aman Mishra — UI/UX Designer & Frontend Developer',
-    'Explore my design projects, Figma prototypes and frontend interactions. Based in India.',
+    'Aman Mishra — UI/UX Designer & Frontend Developer in Mumbai, India',
+    'Aman Mishra is a UI/UX Designer and Frontend Developer based in Navi Mumbai, India. Explore Figma case studies, Framer and Wix Studio websites, interactive prototypes, and responsive web builds.',
   ],
-  '/works': ['Work', 'Explore my Figma case studies and frontend websites in grid or index view.'],
+  '/works': ['Work', 'Explore Figma case studies, interactive prototypes, e-commerce concepts, and responsive frontend builds designed and developed by Aman Mishra.'],
   '/about': [
-    'About me',
-    'My design principles, web design and development background, education and résumé.',
+    'About Aman Mishra',
+    'Learn about Aman Mishra, MCA student at SIES College of Management Studies, UI/UX designer and frontend developer based in Navi Mumbai, India.',
   ],
   '/contact': [
     'Start a project',
-    'Put together a project brief and contact Aman Mishra on Behance.',
+    'Share your project scope, timing, and brief to start a UI/UX design, Framer, Wix Studio, or frontend development project with Aman Mishra.',
   ],
   '/services': [
     'Services',
-    'Explore UI/UX design, web design, prototyping, e-commerce and frontend development.',
+    'UI/UX design, responsive web design, interactive prototyping, e-commerce flows, Framer, Wix Studio, frontend development, and design QA by Aman Mishra.',
   ],
   '/privacy': [
-    'Privacy policy',
+    'Privacy policy & Terms',
     'How Aman Mishra collects, uses, and protects personal information when you visit this website or get in touch.',
   ],
 }
@@ -57,8 +58,16 @@ function Layout() {
       'Page not found',
       'Find Aman Mishra’s design portfolio and case studies.',
     ]
-    document.title = title + (path === '/' ? '' : ' — Aman Mishra')
+    const fullTitle = title + (path === '/' ? '' : ' — Aman Mishra')
+    const canonicalUrl = SITE_URL + (path === '/' ? '/' : path)
+    document.title = fullTitle
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc)
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', fullTitle)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl)
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', fullTitle)
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc)
     const anchor = hash && document.getElementById(hash.slice(1))
     if (anchor) {
       anchor.tabIndex = -1
@@ -164,6 +173,11 @@ function Layout() {
       wheelRaf = requestAnimationFrame(stepWheel)
     }
     const onWheel = (e: WheelEvent) => {
+      if (document.documentElement.classList.contains('is-loading')) {
+        e.preventDefault()
+        stopSmooth()
+        return
+      }
       if (reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey) return
       // Keep trackpad micro-deltas and inner scrollable panes native.
       const absY = Math.abs(e.deltaY)

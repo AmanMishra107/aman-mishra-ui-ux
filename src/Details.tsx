@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/* This layer follows the letter animation. It never delays navigation or scrolling. */
+/* Opening curtain preloader (2s). Locks scroll on desktop & mobile until complete. */
 export function Opening() {
   const panel = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -8,34 +8,77 @@ export function Opening() {
     const label = el.querySelector('b')!
     const progress = el.querySelector('output')!
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const root = document.documentElement
+    const body = document.body
     let raf = 0
+    let done = false
+    let safety = 0
+
+    const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '])
+    const blockEvent = (e: Event) => {
+      e.preventDefault()
+    }
+    const blockKey = (e: KeyboardEvent) => {
+      if (scrollKeys.has(e.key)) e.preventDefault()
+    }
+
+    const unlock = () => {
+      root.classList.remove('is-loading')
+      body.classList.remove('is-loading')
+      window.removeEventListener('wheel', blockEvent)
+      window.removeEventListener('touchmove', blockEvent)
+      window.removeEventListener('keydown', blockKey)
+    }
+
     const finish = () => {
+      if (done) return
+      done = true
       cancelAnimationFrame(raf)
+      clearTimeout(safety)
+      unlock()
       el.hidden = true
     }
-    if (reduced.matches || scrollY) { finish(); return }
+
+    if (reduced.matches) { finish(); return }
+
+    // Ensure page starts cleanly at top and stays locked until loader completes.
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    root.classList.add('is-loading')
+    body.classList.add('is-loading')
+    window.addEventListener('wheel', blockEvent, { passive: false })
+    window.addEventListener('touchmove', blockEvent, { passive: false })
+    window.addEventListener('keydown', blockKey, { passive: false })
+
     const start = performance.now()
-    const tick = (t:number) => {
-      const pct = Math.max(0, Math.min(1,(t-start)/1480))
+    const tick = (t: number) => {
+      const pct = Math.max(0, Math.min(1, (t - start) / 1480))
       const word = pct < .45 ? 'DESIGN' : pct < .82 ? 'BUILD' : 'READY'
       label.textContent = word
-      progress.textContent = String(Math.round(pct * 100)).padStart(3,'0')
+      progress.textContent = String(Math.round(pct * 100)).padStart(3, '0')
       el.style.setProperty('--amount', String(pct))
-      if (pct < 1) raf = requestAnimationFrame(tick)
+      if (pct < 1 && !done) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    const events = ['scroll','keydown','pointerdown']
-    events.forEach(name=>window.addEventListener(name,finish,{passive:true}))
+
+    // Failsafe guarantee so scrolling always unlocks right after the 2s curtain lift.
+    safety = window.setTimeout(finish, 2150)
+
     return () => {
-      events.forEach(name=>window.removeEventListener(name,finish))
+      done = true
       cancelAnimationFrame(raf)
+      clearTimeout(safety)
+      unlock()
     }
-  },[])
-  return <div ref={panel} className="opening" aria-hidden="true" onAnimationEnd={e=>{
-    if (e.target === e.currentTarget) e.currentTarget.hidden = true
+  }, [])
+  return <div ref={panel} className="opening" aria-hidden="true" onAnimationEnd={e => {
+    if (e.target === e.currentTarget) {
+      document.documentElement.classList.remove('is-loading')
+      document.body.classList.remove('is-loading')
+      e.currentTarget.hidden = true
+    }
   }}>
     <div className="flex mono"><b>DESIGN</b><output>000</output></div>
-    <div className="opening-name">{[...'Aman'].map((ch,i)=><span key={i}>{ch}</span>)}</div>
+    <div className="opening-name">{[...'Aman'].map((ch, i) => <span key={i}>{ch}</span>)}</div>
   </div>
 }
 

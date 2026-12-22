@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://aman-mishra-ui-ux.vercel.app/sitemap.xml

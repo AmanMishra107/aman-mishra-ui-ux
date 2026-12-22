@@ -8,11 +8,21 @@ body {
   overflow-x: clip
 }
 
+/* Lock page scrolling cleanly on desktop & mobile while the 2s preloader plays */
+html.is-loading,
+body.is-loading {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+  height: 100svh !important;
+}
+
 .opening:not([hidden]) {
   position: fixed;
   inset: 0;
   z-index: 12;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
   color: white;
   padding: 26px var(--gap);
   background: var(--ink);
@@ -4367,6 +4377,8 @@ main {
 /* Left dark 3D WebGL cobe globe card */
 .kw-globe-card {
   position: relative;
+  min-width: 0;
+  width: 100%;
   border-radius: 22px;
   background:
     radial-gradient(65% 65% at 50% 50%, #191614 0%, #060606 78%);
@@ -4454,6 +4466,9 @@ main {
 /* Right scrollable testimonial cards with top/bottom paper fade mask */
 .kw-feed-wrap {
   position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   height: clamp(380px, 38vw, 540px);
   contain: layout style;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
@@ -4588,13 +4603,22 @@ main {
 }
 
 @media (max-width: 1023px) {
+  .kind-words {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   .kw-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .kw-globe-card {
-    min-height: clamp(300px, 62vw, 420px);
+    min-height: 0;
+    height: clamp(290px, 78vw, 420px);
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px;
   }
 
   .kw-globe-canvas {
@@ -4606,51 +4630,100 @@ main {
     display: none;
   }
 
-  /* Horizontal snap carousel on tablet/mobile so vertical page scrolling is never trapped */
+  /* Auto-scrolling centered marquee on tablet/mobile: vertical page scroll passes straight through */
   .kw-feed-wrap {
     height: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
+    width: calc(100% + var(--gap) * 2);
+    margin-inline: calc(-1 * var(--gap));
+    min-width: 0;
+    max-width: none;
+    overflow: hidden;
+    touch-action: pan-y;
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   }
 
   .kw-feed {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 2px 10px;
-    gap: 12px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 6px 0 8px;
+    touch-action: pan-y;
   }
 
   .kw-feed-track {
     display: flex;
     flex-direction: row;
-    gap: 12px;
-    padding: 0;
-    transform: none !important;
-    will-change: auto;
+    gap: 10px;
+    padding-inline: 0;
+    width: max-content;
+    will-change: transform;
+    align-items: stretch;
   }
 
   .kw-card {
-    flex: 0 0 min(82vw, 420px);
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
+    flex: 0 0 min(62vw, 390px);
+    opacity: .62;
+    transform: scale(.93);
+    filter: saturate(.85);
+    box-shadow: none;
+    transition:
+      opacity .34s ease,
+      transform .38s cubic-bezier(.22, 1, .36, 1),
+      border-color .28s ease,
+      box-shadow .32s ease,
+      filter .34s ease;
+  }
+
+  .kw-card.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+    border-color: #10090032;
+    box-shadow: 0 20px 42px -24px rgba(14, 14, 14, .28);
   }
 
   .kw-card.is-dup {
-    display: none;
+    display: grid;
+  }
+
+  .faq {
+    margin-top: clamp(46px, 6.5vw, 68px);
   }
 }
 
 @media (max-width: 640px) {
+  .kw-globe-card {
+    height: clamp(280px, 84vw, 360px);
+    border-radius: 18px;
+  }
+
+  .kw-globe-badge {
+    top: 12px;
+    left: 12px;
+    font-size: .62rem;
+    padding: 5px 10px;
+  }
+
+  .kw-feed-track {
+    gap: 10px;
+  }
+
   .kw-card {
-    flex: 0 0 86vw;
-    grid-template-columns: 20px minmax(0, 1fr);
-    padding: 18px 16px;
+    flex: 0 0 min(68vw, 300px);
+    grid-template-columns: 18px minmax(0, 1fr);
+    padding: 16px 14px;
+  }
+
+  .kw-card-body p {
+    font-size: .96rem;
+    line-height: 1.38;
+  }
+
+  .kw-card-meta {
+    margin-top: 14px;
+    gap: 8px 10px;
   }
 
   .kw-q {
@@ -4660,6 +4733,7 @@ main {
   .kw-globe-meta {
     left: 14px;
     right: 14px;
+    bottom: 12px;
     font-size: .66rem;
   }
 }

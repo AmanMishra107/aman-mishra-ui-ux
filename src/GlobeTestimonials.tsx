@@ -57,8 +57,14 @@ function CobeGlobe({
     if (!canvas || !container) return
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const calcSize = () => {
+      const w = container.clientWidth || 300
+      const h = container.clientHeight || w
+      return Math.max(220, Math.min(640, Math.round(Math.min(w, h) * 0.92)))
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    let size = Math.max(260, Math.min(container.clientWidth, container.clientHeight || container.clientWidth))
+    const isPhone = matchMedia('(max-width: 640px)').matches
+    let size = calcSize()
     let globe: Globe | null = null
     let raf = 0
     let visible = true
@@ -74,7 +80,7 @@ function CobeGlobe({
       })
 
     const mount = () => {
-      size = Math.max(260, Math.round(Math.min(container.clientWidth, container.clientHeight || container.clientWidth) * 0.94))
+      size = calcSize()
       canvas.style.width = size + 'px'
       canvas.style.height = size + 'px'
       if (globe) {
@@ -90,7 +96,7 @@ function CobeGlobe({
           theta: stateRef.current.theta,
           dark: 1,
           diffuse: 1.55,
-          mapSamples: 18000,
+          mapSamples: isPhone ? 12000 : 18000,
           mapBrightness: 7.2,
           mapBaseBrightness: 0.08,
           baseColor: [0.16, 0.16, 0.17],
@@ -210,8 +216,8 @@ function CobeGlobe({
     }
 
     const ro = new ResizeObserver(() => {
-      const next = Math.max(260, Math.round(Math.min(container.clientWidth, container.clientHeight || container.clientWidth)))
-      if (Math.abs(next - size) > 8) {
+      const next = calcSize()
+      if (Math.abs(next - size) > 12) {
         mount()
       }
     })
@@ -346,7 +352,7 @@ export function KindWords() {
     }
   }, [inView])
 
-  // Cache card positions once per resize so animation/scroll updates never trigger forced layout reads.
+  // Cache card positions once per resize so marquee motion never triggers forced layout reads.
   useEffect(() => {
     const el = scrollerRef.current
     const track = trackRef.current
@@ -356,7 +362,6 @@ export function KindWords() {
       const mids: number[] = []
       const indices: number[] = []
       cards.forEach((card) => {
-        if (isCompact && card.classList.contains('is-dup')) return
         mids.push(
           isCompact
             ? card.offsetLeft + card.offsetWidth / 2
@@ -364,10 +369,12 @@ export function KindWords() {
         )
         indices.push(Number(card.dataset.index || 0))
       })
-      // Accurate seamless loop distance: distance between first card and its duplicate at index testimonials.length.
-      let half = track.scrollHeight / 2
-      if (!isCompact && cards.length > testimonials.length) {
-        half = cards[testimonials.length].offsetTop - cards[0].offsetTop
+      // Exact seamless loop distance: distance between first card and its duplicate at index testimonials.length.
+      let half = isCompact ? track.scrollWidth / 2 : track.scrollHeight / 2
+      if (cards.length > testimonials.length) {
+        half = isCompact
+          ? cards[testimonials.length].offsetLeft - cards[0].offsetLeft
+          : cards[testimonials.length].offsetTop - cards[0].offsetTop
       }
       cardMetricsRef.current = {
         mids,
@@ -375,10 +382,19 @@ export function KindWords() {
         half,
         viewSpan: isCompact ? el.clientWidth : el.clientHeight,
       }
-      if (isCompact) {
-        trackOffsetRef.current = 0
-        track.style.transform = ''
+      // On initial mobile/tablet load, start cleanly centered on card #2 so both sides peek immediately.
+      if (isCompact && trackOffsetRef.current === 0 && cards.length > 1) {
+        const secondCenter = cards[1].offsetLeft + cards[1].offsetWidth / 2
+        const startPos = Math.max(0, secondCenter - el.clientWidth / 2)
+        trackOffsetRef.current = half > 0 ? startPos % half : startPos
       }
+      // Keep offset cleanly wrapped on orientation/resize changes.
+      if (half > 0 && trackOffsetRef.current >= half) {
+        trackOffsetRef.current = trackOffsetRef.current % half
+      }
+      track.style.transform = isCompact
+        ? `translate3d(${(-trackOffsetRef.current).toFixed(2)}px, 0, 0)`
+        : `translate3d(0, ${(-trackOffsetRef.current).toFixed(2)}px, 0)`
     }
     measure()
     const ro = new ResizeObserver(measure)
@@ -387,25 +403,29 @@ export function KindWords() {
     return () => ro.disconnect()
   }, [isCompact])
 
-  // Pure GPU auto-scroll marquee on laptop/desktop so mouse-wheel scrolling passes straight through to the page.
+  // Pure GPU auto-scroll marquee: vertical on laptop/desktop, horizontal centered carousel on mobile/tablet.
+  // Vertical page scrolling always passes straight through without getting trapped.
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!inView || isCompact || hoveringList || reduce.matches) return
+    if (!inView || (!isCompact && hoveringList) || reduce.matches) return
     let raf = 0
     let last = performance.now()
+    const speed = isCompact ? 0.042 : 0.036
     const step = (now: number) => {
       const dt = Math.min(40, Math.max(1, now - last))
       last = now
       const { mids, indices, half, viewSpan } = cardMetricsRef.current
-      let pos = trackOffsetRef.current + dt * 0.036
+      let pos = trackOffsetRef.current + dt * speed
       if (half > 0 && pos >= half) pos -= half
       trackOffsetRef.current = pos
-      track.style.transform = `translate3d(0, ${(-pos).toFixed(2)}px, 0)`
+      track.style.transform = isCompact
+        ? `translate3d(${(-pos).toFixed(2)}px, 0, 0)`
+        : `translate3d(0, ${(-pos).toFixed(2)}px, 0)`
 
-      // Sync active 3D globe pin as cards glide through the center band.
-      const center = pos + viewSpan * 0.44
+      // Sync active card & 3D globe pin as cards glide through the focus spot.
+      const center = pos + viewSpan * (isCompact ? 0.5 : 0.44)
       let best = activeIndexRef.current
       let bestDist = Infinity
       for (let i = 0; i < mids.length; i++) {
@@ -424,31 +444,6 @@ export function KindWords() {
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
   }, [inView, isCompact, hoveringList])
-
-  // Horizontal swipe handler (mobile/tablet only) to sync the 3D globe.
-  const handleScroll = () => {
-    if (!isCompact || scrollCheckRafRef.current) return
-    scrollCheckRafRef.current = requestAnimationFrame(() => {
-      scrollCheckRafRef.current = 0
-      const el = scrollerRef.current
-      if (!el) return
-      const { mids, indices, viewSpan } = cardMetricsRef.current
-      const center = el.scrollLeft + viewSpan * 0.44
-      let best = 0
-      let bestDist = Infinity
-      for (let i = 0; i < mids.length; i++) {
-        const dist = Math.abs(mids[i] - center)
-        if (dist < bestDist) {
-          bestDist = dist
-          best = indices[i]
-        }
-      }
-      if (best !== activeIndexRef.current) {
-        activeIndexRef.current = best
-        setActiveIndex(best)
-      }
-    })
-  }
 
   useEffect(() => {
     return () => {
@@ -483,7 +478,6 @@ export function KindWords() {
           <div
             ref={scrollerRef}
             className="kw-feed"
-            onScroll={handleScroll}
             aria-label="Client and collaborator testimonials"
           >
             <div ref={trackRef} className="kw-feed-track">
@@ -496,7 +490,7 @@ export function KindWords() {
                   key={`${t.name}-${i}`}
                   data-index={idx}
                   className={'kw-card' + (isActive ? ' active' : '') + (isDup ? ' is-dup' : '')}
-                  onMouseEnter={() => setActiveIndex(idx)}
+                  onMouseEnter={() => { if (!isCompact) setActiveIndex(idx) }}
                   onClick={() => setActiveIndex(idx)}
                 >
                   <span className="kw-q" aria-hidden="true">“</span>
