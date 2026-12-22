@@ -179,6 +179,8 @@ function CobeGlobe({
     }
 
     const onDown = (e: PointerEvent) => {
+      // Let touch vertical scrolling pass straight through on mobile/tablet.
+      if (e.pointerType === 'touch' && matchMedia('(max-width: 1023px)').matches) return
       const s = stateRef.current
       s.dragging = true
       s.focusing = false
@@ -275,18 +277,31 @@ function CobeGlobe({
 export function KindWords() {
   const sectionRef = useRef<HTMLElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const activeIndexRef = useRef(0)
   const [hoveringList, setHoveringList] = useState(false)
   const [inView, setInView] = useState(false)
+  const [isCompact, setIsCompact] = useState(() =>
+    typeof window !== 'undefined' ? matchMedia('(max-width: 1023px)').matches : false,
+  )
   const scrollZoomRef = useRef(1)
-  const cardMetricsRef = useRef<{ mids: number[]; indices: number[]; half: number; viewH: number }>({
+  const trackOffsetRef = useRef(0)
+  const cardMetricsRef = useRef<{ mids: number[]; indices: number[]; half: number; viewSpan: number }>({
     mids: [],
     indices: [],
     half: 0,
-    viewH: 0,
+    viewSpan: 0,
   })
   const scrollCheckRafRef = useRef(0)
+
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 1023px)')
+    const sync = () => setIsCompact(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     activeIndexRef.current = activeIndex
@@ -331,62 +346,94 @@ export function KindWords() {
     }
   }, [inView])
 
-  // Cache card positions once per resize so scroll updates never trigger forced layout reads.
+  // Cache card positions once per resize so animation/scroll updates never trigger forced layout reads.
   useEffect(() => {
     const el = scrollerRef.current
-    if (!el) return
+    const track = trackRef.current
+    if (!el || !track) return
     const measure = () => {
-      const cards = el.querySelectorAll<HTMLElement>('.kw-card')
+      const cards = Array.from(track.querySelectorAll<HTMLElement>('.kw-card'))
       const mids: number[] = []
       const indices: number[] = []
       cards.forEach((card) => {
-        mids.push(card.offsetTop + card.offsetHeight / 2)
+        if (isCompact && card.classList.contains('is-dup')) return
+        mids.push(
+          isCompact
+            ? card.offsetLeft + card.offsetWidth / 2
+            : card.offsetTop + card.offsetHeight / 2,
+        )
         indices.push(Number(card.dataset.index || 0))
       })
+      // Accurate seamless loop distance: distance between first card and its duplicate at index testimonials.length.
+      let half = track.scrollHeight / 2
+      if (!isCompact && cards.length > testimonials.length) {
+        half = cards[testimonials.length].offsetTop - cards[0].offsetTop
+      }
       cardMetricsRef.current = {
         mids,
         indices,
-        half: el.scrollHeight / 2,
-        viewH: el.clientHeight,
+        half,
+        viewSpan: isCompact ? el.clientWidth : el.clientHeight,
+      }
+      if (isCompact) {
+        trackOffsetRef.current = 0
+        track.style.transform = ''
       }
     }
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
+    ro.observe(track)
     return () => ro.disconnect()
-  }, [])
+  }, [isCompact])
 
-  // Calm continuous vertical auto-scroll through all testimonials using float accumulator for jitter-free high-Hz motion.
+  // Pure GPU auto-scroll marquee on laptop/desktop so mouse-wheel scrolling passes straight through to the page.
   useEffect(() => {
-    const el = scrollerRef.current
-    if (!el) return
+    const track = trackRef.current
+    if (!track) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!inView || hoveringList || reduce.matches) return
+    if (!inView || isCompact || hoveringList || reduce.matches) return
     let raf = 0
     let last = performance.now()
-    let floatPos = el.scrollTop
     const step = (now: number) => {
       const dt = Math.min(40, Math.max(1, now - last))
       last = now
-      const { half } = cardMetricsRef.current
-      floatPos += dt * 0.032
-      if (half > 0 && floatPos >= half) floatPos -= half
-      el.scrollTop = floatPos
+      const { mids, indices, half, viewSpan } = cardMetricsRef.current
+      let pos = trackOffsetRef.current + dt * 0.036
+      if (half > 0 && pos >= half) pos -= half
+      trackOffsetRef.current = pos
+      track.style.transform = `translate3d(0, ${(-pos).toFixed(2)}px, 0)`
+
+      // Sync active 3D globe pin as cards glide through the center band.
+      const center = pos + viewSpan * 0.44
+      let best = activeIndexRef.current
+      let bestDist = Infinity
+      for (let i = 0; i < mids.length; i++) {
+        const dist = Math.abs(mids[i] - center)
+        if (dist < bestDist) {
+          bestDist = dist
+          best = indices[i]
+        }
+      }
+      if (best !== activeIndexRef.current) {
+        activeIndexRef.current = best
+        setActiveIndex(best)
+      }
       raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [inView, hoveringList])
+  }, [inView, isCompact, hoveringList])
 
-  // Update active globe pin from cached card metrics, rAF-throttled.
+  // Horizontal swipe handler (mobile/tablet only) to sync the 3D globe.
   const handleScroll = () => {
-    if (scrollCheckRafRef.current) return
+    if (!isCompact || scrollCheckRafRef.current) return
     scrollCheckRafRef.current = requestAnimationFrame(() => {
       scrollCheckRafRef.current = 0
       const el = scrollerRef.current
       if (!el) return
-      const { mids, indices, viewH } = cardMetricsRef.current
-      const center = el.scrollTop + viewH * 0.44
+      const { mids, indices, viewSpan } = cardMetricsRef.current
+      const center = el.scrollLeft + viewSpan * 0.44
       let best = 0
       let bestDist = Infinity
       for (let i = 0; i < mids.length; i++) {
@@ -437,17 +484,18 @@ export function KindWords() {
             ref={scrollerRef}
             className="kw-feed"
             onScroll={handleScroll}
-            tabIndex={0}
-            aria-label="Scrollable testimonials"
+            aria-label="Client and collaborator testimonials"
           >
+            <div ref={trackRef} className="kw-feed-track">
             {loopItems.map((t, i) => {
               const idx = i % testimonials.length
+              const isDup = i >= testimonials.length
               const isActive = idx === activeIndex
               return (
                 <article
                   key={`${t.name}-${i}`}
                   data-index={idx}
-                  className={'kw-card' + (isActive ? ' active' : '')}
+                  className={'kw-card' + (isActive ? ' active' : '') + (isDup ? ' is-dup' : '')}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => setActiveIndex(idx)}
                 >
@@ -474,6 +522,7 @@ export function KindWords() {
                 </article>
               )
             })}
+            </div>
           </div>
         </div>
       </div>

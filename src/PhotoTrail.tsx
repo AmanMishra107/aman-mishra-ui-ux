@@ -19,7 +19,7 @@ export function PhotoTrail() {
     const plane = layer.current!
     const zone = plane.parentElement!
     const tiles = Array.from(plane.querySelectorAll('img'))
-    const enabled = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)')
+    const enabled = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)')
     let current = 0
     let lastX = 0, lastY = 0, lastTime = -Infinity
     let pending = 0, nextX = 0, nextY = 0
@@ -55,8 +55,7 @@ export function PhotoTrail() {
       current = (current + 1) % tiles.length
     }
     const move = (e: PointerEvent) => {
-      if (!enabled.matches || e.buttons > 1) return
-      if (e.pointerType === 'touch' && e.type !== 'pointerdown') return
+      if (!enabled.matches || e.pointerType !== 'mouse' || e.buttons > 1) return
       nextX = e.clientX
       nextY = e.clientY
       if (!pending) pending = requestAnimationFrame(paint)

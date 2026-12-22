@@ -172,7 +172,7 @@ function Layout() {
         return
       }
       const el = e.target as HTMLElement | null
-      if (el?.closest('dialog, textarea, select, [role="listbox"], .read.zoom, .viewer, .kw-feed')) {
+      if (el?.closest('dialog, textarea, select, [role="listbox"], .read.zoom, .viewer')) {
         stopSmooth()
         return
       }
