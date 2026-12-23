@@ -143,7 +143,7 @@ function Kenzo({ phone }: { phone: boolean }) {
       <div>{phone ? 'MENU　☰' : 'PLANS　　 TRAINERS　　 EXERCISE　　 JOIN　↗'}</div>
     </div>
     <div className="mk-gym-hero"><div className="mk-display">KENZO</div>
-      <Picture file="kenzo-fitness/mk-athlete.webp" />
+      <Picture file="kenzo-fitness/mk-athlete-rgba.webp" />
       <div className="mk-spread"><div>STRENGTH<br/> &amp; SKILL</div><div className="mk-cta">VIEW PLANS　↗</div></div>
     </div>
     <div className="mk-ticker">TRAIN　✳　MOVE　✳　REPEAT　✳　TRAIN　✳　MOVE</div>
@@ -154,7 +154,7 @@ function Kenzo({ phone }: { phone: boolean }) {
         <div key={title} className="mk-spread"><div>0{i+1}</div><div>{title}</div><div>↗</div></div>)}
     </div>
     <div className="mk-gym-coach">
-      <Picture file="kenzo-fitness/mk-athlete.webp" />
+      <Picture file="kenzo-fitness/mk-athlete-rgba.webp" />
       <div className="mk-display">MEET THE<br/>TRAINERS.</div>
     </div>
     <div className="mk-gym-hero"><div className="mk-display">KENZO</div></div>
