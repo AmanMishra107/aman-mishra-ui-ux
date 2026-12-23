@@ -26,8 +26,8 @@ import './form.css'
 const SITE_URL = 'https://aman-mishra-ui-ux.vercel.app'
 const meta: Record<string, string[]> = {
   '/': [
-    'Aman Mishra — UI/UX Designer & Frontend Developer in Mumbai, India',
-    'Aman Mishra is a UI/UX Designer and Frontend Developer based in Navi Mumbai, India. Explore Figma case studies, Framer and Wix Studio websites, interactive prototypes, and responsive web builds.',
+    'Aman Mishra — UI/UX Designer & Frontend Developer',
+    'Aman Mishra is a UI/UX Designer & Frontend Developer in Navi Mumbai, India. Explore Figma case studies, interactive prototypes, Framer & web builds.',
   ],
   '/works': ['Work', 'Explore Figma case studies, interactive prototypes, e-commerce concepts, and responsive frontend builds designed and developed by Aman Mishra.'],
   '/about': [
