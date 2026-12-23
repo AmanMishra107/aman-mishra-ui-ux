@@ -137,7 +137,7 @@ function Layout() {
     window.addEventListener('resize', schedule, { passive: true })
     reduce.addEventListener('change', schedule)
 
-    // Frame-rate-independent inertial wheel smoothing (consistent feel across 60Hz–240Hz; leaves trackpads & touch native).
+    // Luxury Lenis-tuned inertial wheel smoothing (consistent 60Hz–240Hz; zero forced layout reads in wheel handler).
     let wheelRaf = 0
     let lastTime = 0
     let targetY = window.scrollY
@@ -160,14 +160,14 @@ function Layout() {
       const dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)) : 1 / 60
       lastTime = now
       const diff = targetY - currentY
-      if (Math.abs(diff) < 0.15) {
+      if (Math.abs(diff) < 0.08) {
         currentY = targetY
         window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior })
         stopSmooth()
         return
       }
-      // Exponential damping gives silky, zero-jitter deceleration independent of refresh rate.
-      const factor = 1 - Math.exp(-8.5 * dt)
+      // Silky exponential ease-out matching Lenis-style buttery momentum across any refresh rate.
+      const factor = 1 - Math.exp(-6.2 * dt)
       currentY += diff * factor
       window.scrollTo({ top: currentY, behavior: 'instant' as ScrollBehavior })
       wheelRaf = requestAnimationFrame(stepWheel)
@@ -179,9 +179,9 @@ function Layout() {
         return
       }
       if (reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey) return
-      // Keep trackpad micro-deltas and inner scrollable panes native.
+      // Keep tiny precision trackpad micro-nudges and inner scrollable panes native.
       const absY = Math.abs(e.deltaY)
-      if (absY < 24 && e.deltaMode === 0) {
+      if (absY < 10 && e.deltaMode === 0) {
         stopSmooth()
         return
       }
@@ -190,17 +190,18 @@ function Layout() {
         stopSmooth()
         return
       }
-      syncMaxY()
       if (maxY <= 0) return
       e.preventDefault()
-      if (!smoothing) {
+      // Re-sync smoothly if browser jumped (anchor link, scrollbar drag, find-in-page).
+      if (!smoothing || Math.abs(window.scrollY - currentY) > 120) {
         currentY = window.scrollY
         targetY = window.scrollY
         lastTime = 0
         smoothing = true
       }
       const scale = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1
-      targetY = Math.max(0, Math.min(maxY, targetY + e.deltaY * scale))
+      const delta = Math.max(-420, Math.min(420, e.deltaY * scale))
+      targetY = Math.max(0, Math.min(maxY, targetY + delta))
       if (!wheelRaf) wheelRaf = requestAnimationFrame(stepWheel)
     }
     const onManual = () => stopSmooth()

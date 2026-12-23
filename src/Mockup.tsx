@@ -3,32 +3,41 @@ import { Art } from './ui'
 
 // Each screen is a small, non-interactive piece of the case-study composition.
 // Keep the artwork local so the same screens work in the extracted ZIP.
-function Picture({ file, name = '' }: { file: string; name?: string }) {
-  return <img alt="" className={name} src={asset('portfolio/' + file)} loading="lazy" decoding="async" />
+function Picture({ file, name = '', eager = false }: { file: string; name?: string; eager?: boolean }) {
+  return (
+    <img
+      alt=""
+      className={name}
+      src={asset('portfolio/' + file)}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchPriority={eager ? 'high' : 'auto'}
+    />
+  )
 }
 
 function Orvane({ phone }: { phone: boolean }) {
   return phone
-    ? <Picture name="mk-watch-mobile" file="orvane/05-Finish-selector.webp" />
-    : <Picture name="mk-watch-page" file="orvane/09-Full-landing-page.webp" />
+    ? <Picture name="mk-watch-mobile" file="orvane/mk-mobile.webp" eager />
+    : <Picture name="mk-watch-page" file="orvane/mk-desktop.webp" eager />
 }
 
 function Rove({ phone }: { phone: boolean }) {
   if (phone) return <Picture name="mk-rove-phone" file="rove/open1.webp" />
   return <>
-    <Picture file="rove/open0.webp" />
+    <Picture file="rove/mk-open0.webp" />
     <div className="mk-shoe-copy">
       <div className="mk-legend">01　 /　 FIELD NOTES</div>
       <div className="mk-display">BUILT FOR THE TRAIL.</div>
     </div>
-    <Picture file="rove/assets/detail.jpg" />
+    <Picture file="rove/mk-detail.webp" />
     <div className="mk-shoe-copy">
       <div className="mk-legend">02　 /　 THE COLLECTION</div>
       <div className="mk-display">FIND YOUR RIFT.</div>
-      <Picture file="rove/assets/collection.jpg" />
+      <Picture file="rove/mk-collection.webp" />
       <div className="mk-spread"><strong>RIFT 01</strong><div>Glacier / Volt　 ↗</div></div>
     </div>
-    <Picture file="rove/assets/run.jpg" />
+    <Picture file="rove/mk-run.webp" />
   </>
 }
 
@@ -134,7 +143,7 @@ function Kenzo({ phone }: { phone: boolean }) {
       <div>{phone ? 'MENU　☰' : 'PLANS　　 TRAINERS　　 EXERCISE　　 JOIN　↗'}</div>
     </div>
     <div className="mk-gym-hero"><div className="mk-display">KENZO</div>
-      <Picture file="kenzo-fitness/athlete.webp" />
+      <Picture file="kenzo-fitness/mk-athlete.webp" />
       <div className="mk-spread"><div>STRENGTH<br/> &amp; SKILL</div><div className="mk-cta">VIEW PLANS　↗</div></div>
     </div>
     <div className="mk-ticker">TRAIN　✳　MOVE　✳　REPEAT　✳　TRAIN　✳　MOVE</div>
@@ -145,7 +154,7 @@ function Kenzo({ phone }: { phone: boolean }) {
         <div key={title} className="mk-spread"><div>0{i+1}</div><div>{title}</div><div>↗</div></div>)}
     </div>
     <div className="mk-gym-coach">
-      <Picture file="kenzo-fitness/athlete.webp" />
+      <Picture file="kenzo-fitness/mk-athlete.webp" />
       <div className="mk-display">MEET THE<br/>TRAINERS.</div>
     </div>
     <div className="mk-gym-hero"><div className="mk-display">KENZO</div></div>

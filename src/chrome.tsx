@@ -211,7 +211,7 @@ export function Header() {
     const footer = document.querySelector<HTMLElement>('footer')
     const darkNodes = Array.from(
       document.querySelectorAll<HTMLElement>('.dark,.process .cover,.photo,.leadart,.panels'),
-    )
+    ).filter((node) => !footer || !footer.contains(node))
     let pending = 0
     let lastScrolled: boolean | null = null
     let lastInverted: boolean | null = null
@@ -234,9 +234,7 @@ export function Header() {
       }
       if (!inverted && mainBottom >= 36) {
         for (let i = 0; i < darkNodes.length; i++) {
-          const node = darkNodes[i]
-          if (footer && footer.contains(node)) continue
-          const r = node.getBoundingClientRect()
+          const r = darkNodes[i].getBoundingClientRect()
           if (r.top <= 36 && r.bottom >= 36 && r.left <= 55 && r.right >= 55) {
             inverted = true
             break
