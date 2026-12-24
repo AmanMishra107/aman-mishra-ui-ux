@@ -20,12 +20,13 @@ export const two = (n: number) => String(n).padStart(2, '0')
 export const count = (n: number) =>
   ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] ??
   String(n)
-export type Frame = { src: string; alt: string; caption: string; tall?: boolean }
+export type Frame = { src: string; alt: string; caption: string; tall?: boolean; width?: number; height?: number }
 export type Project = Omit<
   (typeof raw)[number],
-  'gallery' | 'demoUrl' | 'cover' | 'featuredOrder'
+  'gallery' | 'demoUrl' | 'cover' | 'featuredOrder' | 'presentation'
 > & {
   gallery: Frame[]
+  presentation?: { decisionPanels: number[]; landingPanel: number; desktopOnly?: boolean }
   demoUrl: string | null
   cover: string | null
   featuredOrder: number | null
@@ -53,8 +54,8 @@ export const services = [
     name: 'UI/UX design',
     hint: 'I map the steps people need and design each screen along the way.',
     project: 'mora',
-    problem: 'Visitors want to change their seats without having to enter their reservation again.',
-    output: 'A task map, wireframes, an editable review screen and a component library.',
+    problem: 'Café guests want to check the food, seating and opening hours before choosing a table.',
+    output: 'A page structure with menu cards, a dining room gallery and a clear path to reservations.',
     timing: 'Weeks 1 to 2 of a typical project',
     builtOn: 'Figma, user flows & components',
     cta: 'Ask about UI/UX design',

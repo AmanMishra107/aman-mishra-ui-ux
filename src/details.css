@@ -658,12 +658,12 @@ body.is-loading {
   height: 100%
 }
 
-.leadart:has(.watch) {
+.leadart.panelCover {
   aspect-ratio: 1.28;
   padding: 1vw
 }
 
-.leadart .watch {
+.panelCover .cover {
   border-radius: 12px
 }
 
@@ -2537,7 +2537,7 @@ form h2 {
     min-height: 44px
   }
 
-  .leadart:has(.watch) {
+  .leadart.panelCover {
     padding: 4px
   }
 

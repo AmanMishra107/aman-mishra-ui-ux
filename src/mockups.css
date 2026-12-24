@@ -2,10 +2,10 @@
    by each local container so the same components survive a 70px thumbnail. */
 .mk-orvane {--matte:#a9c6e7;--screen:#071550}
 .mk-rove {--matte:#f6a979;--screen:#0e1b27}
-.mk-tone-orbit {--matte:#b7b3a9;--screen:#ffeb96}
-.mk-mora {--matte:#e9b995;--screen:#193b2b}
-.mk-kirti-kunj {--matte:#d6b4ae;--screen:#49131b}
-.mk-kenzo-fitness {--matte:#c2ce90;--screen:#111}
+.mk-tone-orbit {--matte:#ecca61;--screen:#f9f8f0}
+.mk-mora {--matte:#476d54;--screen:#193b2b}
+.mk-kirti-kunj {--matte:#d8aea9;--screen:#fff}
+.mk-kenzo-fitness {--matte:#b9d458;--screen:#000}
 .mockup {background:var(--matte);isolation:isolate;pointer-events:none}
 .mk-layout {
   position:absolute;inset:0;line-height:1.2;letter-spacing:-.025em;
@@ -35,7 +35,7 @@
 .mk-layout .mk-legend {font:500 2.2em/1.3 Spline,monospace;letter-spacing:.12em}
 .mk-layout .mk-cta {display:inline-block;padding:1em 1.8em;font:550 2.5em/1.1 Inter,Arial,sans-serif;border-radius:9em}
 .mk-layout .mk-display {font:900 italic 11em/.94 Big,Impact,sans-serif;letter-spacing:-.035em}
-.mk-layout .mk-spread:not(.mk-transport) {font-size:2.55em}
+.mk-layout .mk-spread {font-size:2.55em}
 .mk-layout .mk-phone .mk-cta {font-size:4.2em}
 .mk-phone .mk-legend {font-size:3em}
 .mk-layout .mk-watch-page {width:142.75%;transform:translate(-4.3%,-9.69%)}
@@ -48,138 +48,19 @@
 .mk-shoe-copy:first-of-type {background:#101819;color:white}
 .mk-shoe-copy:first-of-type .mk-legend {color:#ff7028}
 
-/* A tabletop pattern, menu and booking panel from Mora's original cover. */
-.mk-mora .mk-page {color:#fcf2d8;background:#193b2b}
-.mk-mora .mk-spread.mk-mora-nav {padding:1.15em 2em;position:relative;letter-spacing:.015em}
-.mk-medallion {position:absolute;left:50%;transform:translateX(-50%);font-size:1.8em;color:#ffdf8d}
-.mk-phone .mk-spread.mk-mora-nav {font-size:3.9em;padding:1.15em 1.8em .3em}
-.mk-mora-hero {display:grid;grid-template-columns:53% 47%;padding:4em 5em 7em;align-items:center}
-.mk-mora-hero .mk-serif {font-size:21em;margin:.13em 0 .4em}
-.mk-mora .mk-cta {background:#ffdf8d;color:#193b2b}
-.mk-cup {position:relative;overflow:hidden;aspect-ratio:.825;border-radius:23em 23em 0 0;outline:.42em solid #ffdf8d;outline-offset:1.1em}
-.mk-cup img {width:224%;margin:-104% 0 0 -59%}
-.mk-mora-intro,.mk-mora-menu,.mk-table {padding:9em 7em;text-align:center;background:#fcf2d8;color:#193b2b}
-.mk-mora-intro .mk-serif,.mk-table .mk-serif {margin:.45em 0}
-.mk-mora-intro .mk-cta {background:#193b2b;color:#ffefcf}
-.mk-mora-menu {background:#ad502f;color:#fff2c9;padding:9em}
-.mk-mora-menu .mk-serif {margin-bottom:.4em;font-size:12em}
-.mk-mora-menu .mk-spread {border-top:.1em solid #ffeda780;padding:1em 0;font-size:3.3em}
-.mk-mora-menu .mk-spread:first-of-type {text-transform:uppercase}
-.mk-table {background:#183b2a;color:#fff2c9}
-.mk-table .mk-spread {margin-bottom:2.5em;border-block:.1em solid #ffeda777;padding:1.3em}
-.mk-checks {width:100%;height:8em;background:repeating-conic-gradient(#d07444 0 25%,#ffdc9b 0 50%) center/8em 8em}
-.mk-phone .mk-mora-intro {padding:11em 3em}
-.mk-phone .mk-mora-intro .mk-serif {font-size:11.4em;margin:.6em 0}
-
-/* Tōne Orbit's graphic dial and twelve-second waveform. */
-.mk-tone-orbit .mk-page {background:#ffe993;color:#171614}
-.mk-orbit-nav {padding:1em 2em;border-bottom:.09em solid #1818186b}
-.mk-orbit-nav strong {font-size:1.57em;font-weight:650;letter-spacing:-.075em}
-.mk-orbit-type {font-size:34em;font-weight:570;letter-spacing:-.095em;line-height:.9}
-.mk-audio-hero {height:58em;position:relative;padding:9em 5em 4em}
-.mk-audio-hero .mk-orbit-type {font-size:22em;position:relative;z-index:1;margin-top:.2em}
-.mk-product {
-  position:absolute;right:6%;top:11%;width:42%;aspect-ratio:1.12;
-  background:linear-gradient(100deg,#131315,#383536 44%,#0f0e10);
-  border-radius:7em;transform:rotate(-14deg) skewX(2deg);
-  box-shadow:1.5em 1.6em .1em #1c1a1b,4em 6em 5em -1em #6f450b99;
+/* The phone preview is on the left of the 1086 × 1448 Mora concept board.
+   The desktop view uses the original Figma frame at every size. */
+.mk-mora .mk-phone .mk-page {height:100%;overflow:hidden;background:#180e07}
+.mk-layout .mk-mora-phone {
+  width:331.1%;height:192.8%;max-height:none;
+  transform:translate(-8.7%, -21.4%);
 }
-.mk-product::before,.mk-mesh {
-  content:'';background:radial-gradient(#0c0b0a 32%,transparent 42%) center/1.4em 1.4em,
-    linear-gradient(125deg,#555,#1a1816 70%,#3a3b37);
+@container (min-aspect-ratio:9/10) {
+  .mk-mora .mk-desktop {aspect-ratio:1.6}
+  .mk-tone-orbit .mk-desktop {aspect-ratio:1.763}
+  .mk-tone-orbit .mk-layout:before {top:calc(47% + 23em)}
+  .mk-tone-orbit .mk-phone {left:75.5%;top:54%}
 }
-.mk-product::before {position:absolute;inset:2.5%;border-radius:6em}
-.mk-dial {position:relative;border-radius:50%;aspect-ratio:1;background:repeating-conic-gradient(#151617 0 1deg,transparent 1deg 5deg)}
-.mk-dial>div {position:absolute;inset:9%;border-radius:50%;box-shadow:0 0 .1em .35em #0a0a0a,1.3em 3.5em 4em #21160466;
-  background:repeating-radial-gradient(#18181822 0 .26em,#aaa2 .27em .35em),conic-gradient(from 25deg,#161617,#555458,#1e1e1f,#161617,#515150,#101011,#333334,#161617)}
-.mk-dial>div:after {content:'';position:absolute;inset:15% auto auto 72%;background:#ffefb0;width:2%;height:14%;rotate:37deg;border-radius:4em}
-.mk-product .mk-dial {position:absolute;top:35%;left:34%;width:32%;background:#191918}
-.mk-transport {position:absolute;left:5%;bottom:6%;width:90%;padding-top:3em;border-top:.16em solid #19181799;display:flex;align-items:center;justify-content:space-between}
-.mk-transport>div:last-child {font:500 3em/1 Spline,monospace}
-.mk-sound {width:47%;height:6em;display:flex;align-items:center;justify-content:space-between}
-.mk-sound>div {background:currentColor;width:1.35%;border-radius:2em}
-.mk-audio-panel,.mk-audio-grid {padding:6em;position:relative;overflow:hidden}
-.mk-audio-panel {background:#1a1919;color:white;height:86em}
-.mk-audio-panel .mk-dial {background:repeating-conic-gradient(#ffe993 0 1deg,transparent 1deg 5deg);width:84%;margin:6em auto 0}
-.mk-audio-panel .mk-serif,.mk-audio-grid .mk-serif {font:510 10em/.98 Inter,sans-serif;letter-spacing:-.08em;margin:.58em 0}
-.mk-audio-grid {background:#f5f3ee}
-.mk-audio-grid .mk-spread>div {width:49%;aspect-ratio:.77;border-radius:.6em}
-.mk-audio-grid .mk-mesh {background-size:.8em .8em,100%}
-.mk-orbit-tile {background:#fce795;display:grid;place-items:center}
-.mk-orbit-tile .mk-dial {width:90%;font-size:.35em}
-.mk-tone-orbit .mk-phone .mk-orbit-nav {font-size:4.1em;padding:1.25em 1.6em}
-.mk-phone .mk-audio-hero {height:194em;text-align:center;padding-top:12em}
-.mk-phone .mk-audio-hero .mk-orbit-type {font-size:37em;margin-top:.17em}
-.mk-phone .mk-product {top:38%;width:78%;right:12%;border-radius:12em}
-.mk-phone .mk-product:before {border-radius:11em;background-size:2em 2em,100%}
-.mk-phone .mk-transport {flex-wrap:wrap;bottom:5%;padding:6em 2em;width:90%}
-.mk-phone .mk-sound {order:-1;width:100%;height:16em;margin-bottom:6em}
-.mk-phone .mk-transport>div:last-child {font-size:4.4em}
-
-/* Kirti Kunj collection and detail views. */
-.mk-kirti-kunj .mk-page {background:#f9f1df;color:#561527}
-.mk-jewel-nav {padding:1em 2em;text-align:center}
-.mk-jewel-logo {font:400 1.8em/.95 Georgia,serif;letter-spacing:-.035em}
-.mk-jewel-logo>div {font:450 .36em/1.6 Inter,sans-serif;letter-spacing:.39em}
-.mk-jewel-hero {position:relative;background:#42101a;color:#fbe4b2;height:54em;isolation:isolate;overflow:hidden}
-.mk-jewel-hero>img {position:absolute;right:0;height:100%;width:64%;object-fit:cover;object-position:50% 43%;z-index:-2}
-.mk-jewel-hero:before {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#420f19 34%,transparent 68%);z-index:-1}
-.mk-jewel-hero>div {padding:9em 5em}
-.mk-jewel-hero .mk-serif {font-size:10em;margin:.25em 0 .47em}
-.mk-jewel-hero .mk-cta {border-radius:0;border:.1em solid #fbe4b2}
-.mk-jewel-tiles {padding:9em 5em;text-align:center}
-.mk-jewel-tiles .mk-serif {margin:.4em 0 .7em}
-.mk-jewel-tiles .mk-spread>div {width:31%;font-family:Georgia,serif;font-size:1.35em}
-.mk-gem {position:relative;overflow:hidden;aspect-ratio:.73;border-radius:8em 8em 0 0;margin-bottom:.75em}
-.mk-gem-0 img {width:460%;margin:-77% 0 0 -309%}
-.mk-gem-2 img {width:384%;margin:-284% 0 0 -188%}
-.mk-gem-1 {display:grid;place-items:center;background:linear-gradient(48deg,#330d16,#933f51 57%,#561127)}
-.mk-gem-1>div {width:65%;aspect-ratio:1;rotate:-29deg;transform:scaleY(.83);position:relative;border-radius:50%;
-  background:conic-gradient(#fbebc5,#8e5728,#fff5ae,#b76926,#faedb7,#98572a,#fbebc5);box-shadow: .2em .4em .35em #300c1c88}
-.mk-gem-1>div:before {content:'';position:absolute;inset:9%;background:#702437;border-radius:50%;box-shadow:inset 0 .5em .28em #31081977}
-.mk-gem-1>div:after {content:'';position:absolute;inset:-19% 32% 74%;background:repeating-conic-gradient(#fffcea,#a8b9c4 14deg,#fffcea 30deg);border:.12em solid #eed891;border-radius:45%}
-.mk-jewel-detail {display:flex;align-items:center;background:#43131c;color:#fbe4b2;gap:6em}
-.mk-jewel-detail>div:first-child {width:49%;aspect-ratio:.78;overflow:hidden}
-.mk-jewel-detail img {width:205%;margin:-111% 0 0 -68%}
-.mk-jewel-detail .mk-legend {font-size:.2em;letter-spacing:.07em;margin-top:2em}
-.mk-feature-jewel {aspect-ratio:2;overflow:hidden}
-.mk-feature-jewel img {margin-top:-40%}
-.mk-phone .mk-jewel-nav {font-size:4.6em;padding:1.2em 1.6em}
-.mk-phone .mk-jewel-hero {height:155em;text-align:center}
-.mk-phone .mk-jewel-hero>img {width:100%;height:77%;object-position:center top}
-.mk-phone .mk-jewel-hero:before {background:linear-gradient(transparent 43%,#42101a 78%)}
-.mk-phone .mk-jewel-hero>div {padding:87em 5em 0}
-.mk-phone .mk-jewel-hero .mk-serif {font-size:14em}
-.mk-phone .mk-jewel-tiles .mk-serif {font-size:10.5em}
-
-/* Kenzo's split campaign and programme list. */
-.mk-kenzo-fitness .mk-page {background:#111;color:#fafaf6;--acid:#d4ff3e}
-.mk-gym-nav {padding:1em 2em;background:#10100f}
-.mk-gym-nav strong {font:950 2.2em/.86 Big,sans-serif;letter-spacing:-.04em;transform:skew(-9deg)}
-.mk-gym-nav i {color:var(--acid);margin-left:.15em}
-.mk-gym-hero {position:relative;overflow:hidden;height:54em;background:radial-gradient(ellipse at 50% 70%,#444,#10100f 72%)}
-.mk-gym-hero .mk-display {font-size:40em;text-align:center;letter-spacing:-.05em;color:var(--acid);transform:skewX(-7deg)}
-.mk-gym-hero>img {position:absolute;width:59%;left:20.5%;bottom:-8%}
-.mk-gym-hero .mk-spread {position:absolute;inset:auto 0 0;padding:4em 2em 1.9em;background:linear-gradient(transparent,#111a);font-weight:750}
-.mk-gym-hero .mk-cta {font-size:1em;border-radius:.15em;background:var(--acid);color:#111}
-.mk-ticker {white-space:nowrap;overflow:hidden;background:var(--acid);color:#111;padding:.66em 0;text-align:center;font:900 4em/1 Big,sans-serif;letter-spacing:.04em}
-.mk-plans {padding:9em 6em}
-.mk-plans .mk-legend {color:var(--acid)}
-.mk-plans .mk-display {margin:.5em 0 .75em}
-.mk-plans .mk-spread {border-top:.08em solid #8f8e8d;padding:1.6em .5em}
-.mk-plans .mk-spread:nth-child(4) {background:var(--acid);color:#111}
-.mk-plans .mk-spread>div:nth-child(2) {font:850 2.5em/1 Big,sans-serif;width:72%}
-.mk-gym-coach {background:#e6e6df;position:relative;overflow:hidden;height:75em;color:#111}
-.mk-gym-coach .mk-display {position:relative;margin:2em .5em}
-.mk-gym-coach img {width:78%;position:absolute;right:-13%;bottom:0;filter:grayscale(1)}
-.mk-phone .mk-gym-nav {font-size:4em;padding:1.6em}
-.mk-phone .mk-gym-hero {height:125em}
-.mk-phone .mk-gym-hero .mk-display {margin-top:.17em}
-.mk-phone .mk-gym-hero>img {width:111%;left:-5.5%;bottom:0}
-.mk-phone .mk-gym-hero .mk-spread {font-size:4em;padding:5em 1.45em 2em}
-.mk-phone .mk-gym-hero .mk-cta {font-size:1em}
-.mk-phone .mk-ticker {font-size:5.6em}
-.mk-phone .mk-plans {padding-top:10em}
 
 /* Wider cards show the full hero and the smaller phone, both framed.
    A width and height limit prevents clipping on panoramic displays. */
@@ -201,10 +82,7 @@
     content:'';position:absolute;width:82%;height:3%;top:calc(47% + 26.2em);left:5.5%;
     background:radial-gradient(ellipse at top,#2210063d,transparent 68%);filter:blur(.8em);
   }
-  .mk-mora-hero {padding-top:2em}
-  .mk-mora-hero .mk-serif {margin:.13em 0 .27em}
-  .mk-audio-hero {height:52em}
-  .mk-gym-hero {height:51em}
+
 }
 @container (max-aspect-ratio: 899/1000) {
   .mk-layout {max-width:78cqh;margin:auto;font-size:min(1cqw,.78cqh)}
@@ -227,15 +105,10 @@
   .help .preview>div {transition:none;filter:none}
 }
 
-/* Leave the waveform clear of the hardware and keep the pendant in frame. */
-.mk-desktop .mk-product {width:37%;right:9%;top:7%}
-.mk-phone .mk-product {width:73%;right:14%;top:37%}
-.mk-gem-2 img {width:405%;margin:-310% 0 0 -184%}
-.mk-desktop .mk-gym-hero .mk-cta {white-space:nowrap}
+
 @container (min-aspect-ratio:9/10) {
-  .mk-desktop .mk-product {width:33%;right:14%;top:7%}
-  .mk-desktop .mk-transport {width:74%}
-  .mk-kenzo-fitness .mk-desktop .mk-gym-hero .mk-spread {padding-right:5.45em}
-  .mk-desktop .mk-gym-hero {height:53em}
-  .mk-desktop .mk-mora-hero {grid-template-columns:53% 43%;padding:3em 6em}
+  .mk-kirti-kunj .mk-desktop {aspect-ratio:1.825}
+  .mk-kirti-kunj .mk-layout:before {top:calc(47% + 22.5em)}
+  .mk-kenzo-fitness .mk-desktop {aspect-ratio:1.59}
+  :is(.mk-kirti-kunj,.mk-kenzo-fitness,.mk-mora) .mk-phone {left:75%;top:57%}
 }

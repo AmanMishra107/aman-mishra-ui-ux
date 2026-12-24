@@ -168,7 +168,7 @@ export function Art({ p }: { p: Project }) {
   const src =
     p.cover ||
     (
-      { trail: 'portfolio/rove/poster.svg', cafe: 'portfolio/mora/poster.svg' } as Record<
+      { trail: 'portfolio/rove/poster.svg', cafe: 'portfolio/mora/01-Mora.webp' } as Record<
         string,
         string
       >
@@ -178,23 +178,13 @@ export function Art({ p }: { p: Project }) {
       {src ? (
         <>
           <img
-            width={800}
-            height={800}
+            width={p.presentation ? p.gallery[0].width : 800}
+            height={p.presentation ? p.gallery[0].height : 800}
             alt=""
             loading="lazy"
             className={p.cover ? 'approved' : ''}
             src={asset(src)}
           />
-          {p.theme === 'gems' && (
-            <span className="jewel-type" aria-hidden="true">
-              Kirti Kunj<small>JEWELLERS</small>
-            </span>
-          )}
-          {p.theme === 'fitness' && (
-            <span className="gym-type" aria-hidden="true">
-              KENZO<small>FITNESS</small>
-            </span>
-          )}
           {p.foreground && (
             <img className="foreground" loading="lazy" alt="" src={asset(p.foreground)} />
           )}

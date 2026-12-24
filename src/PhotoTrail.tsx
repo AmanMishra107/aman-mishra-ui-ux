@@ -5,10 +5,10 @@ import { asset } from './data'
 const scenes = [
   ['orvane/10-Closing-credits.webp', '84% 50%'],
   ['rove/assets/run.jpg', '52% 50%'],
-  ['kirti-kunj/model.webp', '50% 32%'],
+  ['kirti-kunj/06-Collections.webp', '50% 32%'],
   ['orvane/03-Identity.webp', '100% 50%'],
   ['rove/assets/hero.jpg', '82% 50%'],
-  ['kenzo-fitness/athlete.webp', '50% 24%'],
+  ['kenzo-fitness/07-Training.webp', '50% 24%'],
   ['orvane/07-The-movement.webp', '10% 50%'],
   ['rove/assets/collection.jpg', '55% 50%'],
 ]

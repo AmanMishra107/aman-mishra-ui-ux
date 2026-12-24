@@ -34,61 +34,81 @@
         "src": "/portfolio/orvane/01-Cover.webp",
         "caption": "ORVANE",
         "alt": "The Strata 01 in Cobalt Blue on the desktop landing page.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1250
       },
       {
         "src": "/portfolio/orvane/02-The-brief.webp",
         "caption": "The brief",
         "alt": "The design brief, project scope, role and platforms for the watch concept.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 749
       },
       {
         "src": "/portfolio/orvane/03-Identity.webp",
         "caption": "Identity",
         "alt": "The ORVANE wordmark grid alongside the Solar Orange watch face.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1040
       },
       {
         "src": "/portfolio/orvane/04-Typography-and-colour.webp",
         "caption": "Typography and colour",
         "alt": "Manrope, DM Sans and IBM Plex Mono with cobalt, solar, glacier, ink and paper swatches.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1150
       },
       {
         "src": "/portfolio/orvane/05-Finish-selector.webp",
         "caption": "Finish selector",
         "alt": "Three phone layouts show Cobalt Blue, Solar Orange and Glacier White with the price and finish selector.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1430
       },
       {
         "src": "/portfolio/orvane/06-Comparison.webp",
         "caption": "Compare finishes",
         "alt": "A three-column comparison on desktop becomes three stacked watch summaries on mobile.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1180
       },
       {
         "src": "/portfolio/orvane/07-The-movement.webp",
         "caption": "Inside the movement",
         "alt": "A close view of the Calibre O–1 mechanism and the mobile specification sheet.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1130
       },
       {
         "src": "/portfolio/orvane/08-Responsive-grid.webp",
         "caption": "Responsive grid",
         "alt": "The collection on a 12-column desktop grid and a four-column mobile grid.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 1090
       },
       {
         "src": "/portfolio/orvane/09-Full-landing-page.webp",
         "caption": "Full landing page",
         "alt": "Complete desktop and mobile designs from the watch selector through the specifications and footer.",
-        "tall": true
+        "tall": true,
+        "width": 1600,
+        "height": 3980
       },
       {
         "src": "/portfolio/orvane/10-Closing-credits.webp",
         "caption": "Credits",
         "alt": "ORVANE concept by Aman Mishra, with a close-up of the blue Strata watch.",
-        "tall": false
+        "tall": false,
+        "width": 1600,
+        "height": 980
       }
     ],
     "problem": "The three editions share a movement. A close-up helps a buyer see the finish, but it leaves the price and reference hard to compare.",
@@ -131,7 +151,15 @@
       "At 390 px, a four-column grid keeps each watch beside its reference and price."
     ],
     "outcome": "A connected product page with desktop and mobile prototypes. ORVANE is an independent concept. The watches, pricing and specifications are fictional. Product imagery was generated with Figma AI.",
-    "future": "I’d ask someone to compare two finishes, open the specifications and return to their first choice. I’d watch for any point where they lose track of the edition."
+    "future": "I’d ask someone to compare two finishes, open the specifications and return to their first choice. I’d watch for any point where they lose track of the edition.",
+    "presentation": {
+      "decisionPanels": [
+        5,
+        6,
+        7
+      ],
+      "landingPanel": 9
+    }
   },
   {
     "date": "December 2026",
@@ -245,71 +273,150 @@
     "prototypeUrl": null,
     "mobilePrototypeUrl": null,
     "demoUrl": null,
-    "cover": null,
-    "gallery": [],
+    "cover": "/portfolio/tone-orbit/01-Orbit.webp",
+    "gallery": [
+      {
+        "src": "/portfolio/tone-orbit/01-Orbit.webp",
+        "caption": "Tōne Orbit · Product landing page",
+        "alt": "A butter-yellow Orbit speaker beside the line “Sound in the round.”",
+        "width": 1600,
+        "height": 1250
+      },
+      {
+        "src": "/portfolio/tone-orbit/02-Overview.webp",
+        "caption": "Design brief",
+        "alt": "The brief connects the speaker’s physical details with a sound preview on desktop and mobile.",
+        "width": 1600,
+        "height": 765
+      },
+      {
+        "src": "/portfolio/tone-orbit/03-Wordmark.webp",
+        "caption": "Identity · Waveform and dial",
+        "alt": "The Tōne waveform mark next to a close-up of the brushed aluminium dial and yellow grille.",
+        "width": 1600,
+        "height": 1040
+      },
+      {
+        "src": "/portfolio/tone-orbit/04-Type-and-colour.webp",
+        "caption": "Type and colour",
+        "alt": "A sans serif headline paired with a flowing italic, product copy and five colours from the interface.",
+        "width": 1600,
+        "height": 1118
+      },
+      {
+        "src": "/portfolio/tone-orbit/05-First-screen.webp",
+        "caption": "The first screen · Price and audio",
+        "alt": "The desktop and mobile headers show Buy for ₹9,990 alongside Hear a sample.",
+        "width": 1600,
+        "height": 1180
+      },
+      {
+        "src": "/portfolio/tone-orbit/06-Playback.webp",
+        "caption": "Playback · The dial and the sample",
+        "alt": "A close-up of Orbit’s dial sits beside playback instructions and a 12-second waveform.",
+        "width": 1600,
+        "height": 1130
+      },
+      {
+        "src": "/portfolio/tone-orbit/07-In-the-room.webp",
+        "caption": "Scale and specifications",
+        "alt": "Orbit on a wooden cabinet and the mobile specifications table with dimensions, weight and finish.",
+        "width": 1600,
+        "height": 826
+      },
+      {
+        "src": "/portfolio/tone-orbit/08-Responsive.webp",
+        "caption": "Responsive layout · Product details",
+        "alt": "Three feature icons remain in one row while the dial image moves above the player on mobile.",
+        "width": 1600,
+        "height": 1110
+      },
+      {
+        "src": "/portfolio/tone-orbit/09-Complete-screens.webp",
+        "caption": "Full landing page · Desktop and mobile",
+        "alt": "Complete original desktop and mobile designs from the hero to the speaker specifications and footer.",
+        "width": 1600,
+        "height": 3055,
+        "tall": true
+      },
+      {
+        "src": "/portfolio/tone-orbit/10-Thank-you.webp",
+        "caption": "Credits · Aman Mishra",
+        "alt": "Tōne Orbit by Aman Mishra, UI/UX design concept, 2026.",
+        "width": 1600,
+        "height": 980
+      }
+    ],
     "slug": "tone-orbit",
     "name": "Tōne Orbit",
     "type": "Landing page",
     "sector": "Wireless speaker",
-    "category": "Product landing page concept",
-    "role": "UI/UX design and interaction development",
+    "category": "Product landing page",
+    "role": "Art direction and UI/UX design",
     "tags": [
       "Figma",
-      "Landing page",
-      "Audio",
-      "JavaScript"
+      "Product design",
+      "Responsive web"
     ],
     "metric": [
       "12s",
-      "audio preview"
+      "sound sample"
     ],
     "designUrl": "https://www.figma.com/design/TXaNspEu47iojICIIpX5R6?node-id=2-2",
     "desktopDesignUrl": "https://www.figma.com/design/TXaNspEu47iojICIIpX5R6?node-id=2-2",
     "theme": "audio",
-    "title": "One speaker, one audio preview",
-    "summary": "The dial takes centre stage in a close-up. Start a 12-second sound preview, scroll to the next control and pause at the same point.",
-    "coverAlt": "Tōne Orbit concept artwork with a precision dial, a waveform and a 12-second label on butter yellow.",
-    "problem": "A long product page can put the original audio control several screens away. A second, independent player would restart the same clip.",
-    "task": "Inspect the dial and follow one sound sample while moving down the page.",
-    "approach": "I designed two controls that read from one timeline. JavaScript handles the playback state in the coded interaction.",
+    "title": "Sound in the round",
+    "summary": "Orbit is a spherical wireless speaker. I put a sound sample beside the price, then paired a close-up of the dial with a 12-second waveform.",
+    "coverAlt": "A butter-yellow Orbit speaker beside the line “Sound in the round.”",
+    "problem": "A photo shows the curve of the grille and the finish of the dial. Someone shopping for a speaker also wants to hear it and judge how much room it will take up.",
+    "task": "Give a listener a way to sample Orbit, understand its controls and check whether it fits on a shelf.",
+    "approach": "I started with the whole speaker, moved in close to the dial and pulled back to show Orbit on a cabinet. The exact measurements follow that last photograph.",
     "decisions": [
       [
-        "Start at the dial",
-        "I bring the volume dial into close view. The tick marks make the direction of adjustment clear before the page pulls back to the wider product.",
+        "Put listening beside buying",
+        "The first screen gives two choices. A dark button shows the ₹9,990 price. A lighter play control lets a curious listener try the sound before deciding.",
         [
-          "Close-up",
-          "Volume scale",
-          "Speaker view"
+          "Price",
+          "Hear a sample",
+          "Buy Orbit"
         ],
-        "The dial is a visual reference for the physical control."
+        "On mobile, the price and sample stay together above the speaker."
       ],
       [
-        "Keep both controls in sync",
-        "The coded demo uses a single audio timeline for both controls and the animated waveform. A pause at five seconds appears at five seconds everywhere. This static diagram illustrates that shared state.",
+        "Show what the dial does",
+        "The close-up makes the small index mark visible. Next to it, three short instructions explain how to turn the volume up, pause and skip. The waveform brings the sample back into reach.",
         [
-          "Top · 00:05",
-          "00:05 / 00:12",
-          "Lower · 00:05"
+          "Turn",
+          "Press once",
+          "Press twice"
         ],
-        "Playback is a JavaScript interaction. The diagram has no audio."
+        "The waveform shows a 12-second clip. These are static Figma screens."
       ],
       [
-        "Make room for a thumb",
-        "I checked the gallery, controls and demo checkout at four widths from 320 to 1440 px. Narrow layouts put the control beneath the product so neither competes for space.",
+        "Give the dimensions context",
+        "The cabinet and books give Orbit a familiar scale. For someone measuring a shelf, the next section lists the width, height and weight together.",
         [
-          "320 px",
-          "4 widths",
-          "1440 px"
+          "180 mm wide",
+          "195 mm tall",
+          "1.8 kg"
         ],
-        "The same sequence needs to work on narrow and wide screens."
+        "A room photograph leads into the technical details and a second buy button."
       ]
     ],
     "comparison": [
-      "Place the product close-up and playback information side by side.",
-      "Stack the controls below the image and keep the time beside the waveform."
+      "The speaker sits beside the headline. The close-up and playback instructions share a second row.",
+      "The headline and actions come first. The dial moves above its instructions, leaving the waveform room to breathe."
     ],
-    "outcome": "The interaction demonstrates how one timeline can follow the visitor through a long landing page.",
-    "future": "I’d ask listeners to pause the preview from the second control and check whether they expect the first one to update."
+    "outcome": "The page gives the dial three roles. It distinguishes the speaker in the opening photo, explains how to control it and leads back to the sound sample.",
+    "future": "I’d ask listeners to start the sample at the top, scroll to the waveform and tell me whether they expect it to resume or restart.",
+    "presentation": {
+      "decisionPanels": [
+        5,
+        6,
+        7
+      ],
+      "landingPanel": 9
+    }
   },
   {
     "date": "December 2026",
@@ -318,74 +425,152 @@
     "prototypeUrl": null,
     "mobilePrototypeUrl": null,
     "demoUrl": null,
-    "cover": null,
-    "gallery": [],
+    "cover": "/portfolio/mora/01-Mora.webp",
+    "gallery": [
+      {
+        "src": "/portfolio/mora/01-Mora.webp",
+        "caption": "Mora · Café & Kitchen",
+        "alt": "The Mora sunrise logo and coffee photograph frame a landing page for a fictional café in Bandra.",
+        "width": 1600,
+        "height": 1250
+      },
+      {
+        "src": "/portfolio/mora/02-Overview.webp",
+        "caption": "Design brief",
+        "alt": "A café website concept for exploring the menu, seating and practical details before visiting.",
+        "width": 1600,
+        "height": 765
+      },
+      {
+        "src": "/portfolio/mora/03-Sunrise.webp",
+        "caption": "Identity · The sunrise mark",
+        "alt": "Mora’s sunrise and ripples appear on the wordmark and the photograph of an acoustic evening.",
+        "width": 1600,
+        "height": 1040
+      },
+      {
+        "src": "/portfolio/mora/04-Type-and-colour.webp",
+        "caption": "Type and colour",
+        "alt": "Mora’s actual heading, sea salt latte listing, menu button and forest, marigold, terracotta, espresso and cream palette.",
+        "width": 1600,
+        "height": 1118
+      },
+      {
+        "src": "/portfolio/mora/05-Menu.webp",
+        "caption": "House favourites · Four menu cards",
+        "alt": "Sea salt latte, forest toast, morning bun and tomato ribbons, each with ingredients, a price and a category.",
+        "width": 1600,
+        "height": 1216
+      },
+      {
+        "src": "/portfolio/mora/06-Dining-room.webp",
+        "caption": "The space · The dining room",
+        "alt": "The sunlit dining room, gallery controls, free Wi-Fi, pet-friendly patio, plant-based options and step-free entry.",
+        "width": 1600,
+        "height": 1440
+      },
+      {
+        "src": "/portfolio/mora/07-Visit.webp",
+        "caption": "Events and opening hours",
+        "alt": "A weekly programme above the courtyard, Bandra address, weekday and weekend hours and Reserve a table button.",
+        "width": 1600,
+        "height": 1884
+      },
+      {
+        "src": "/portfolio/mora/08-Page-details.webp",
+        "caption": "Practical details and footer",
+        "alt": "The Before you visit section leads to footer navigation and another way to reserve a table.",
+        "width": 1600,
+        "height": 1426
+      },
+      {
+        "src": "/portfolio/mora/09-Complete-screen.webp",
+        "caption": "Full landing page · Desktop",
+        "alt": "Complete desktop design, from Stay a little longer and the story of the bungalow to the menu, dining room, events and booking section.",
+        "width": 1600,
+        "height": 6797,
+        "tall": true
+      },
+      {
+        "src": "/portfolio/mora/10-Thank-you.webp",
+        "caption": "Credits · Aman Mishra",
+        "alt": "Mora Café & Kitchen, a fictional café web concept by Aman Mishra, 2026.",
+        "width": 1600,
+        "height": 980
+      }
+    ],
     "slug": "mora",
     "name": "Mora",
     "type": "Hospitality",
     "sector": "Hospitality",
-    "category": "Fictional café in Bandra, Mumbai",
-    "role": "UI/UX design and interactive prototyping",
+    "category": "Café website",
+    "role": "Art direction and UI/UX design",
     "tags": [
       "Figma",
-      "Hospitality",
-      "Menu design",
-      "Booking flow"
+      "Web design",
+      "Hospitality"
     ],
     "metric": [
       "04",
-      "café views"
+      "house favourites"
     ],
     "designUrl": "https://www.figma.com/design/M8U9CFnZqNM3NcUVKmeiHP?node-id=2-2",
     "desktopDesignUrl": "https://www.figma.com/design/M8U9CFnZqNM3NcUVKmeiHP?node-id=2-2",
     "theme": "cafe",
     "title": "From the menu to a table in Bandra",
-    "summary": "Explore the menu, compare four views of the café and review a table reservation. The booking flow carries the event, time and seating choice into one final check.",
-    "coverAlt": "Mora café poster with a green coffee cup and cream lettering in a sunlit arch.",
-    "problem": "Before choosing a table, visitors need to know what they can eat and how the space feels. Mora is a fictional café in Bandra, Mumbai.",
-    "task": "Check the menu, choose a setting and review a table for an event.",
-    "approach": "I brought the menu and four views of the space into the booking journey, then made each selection editable at review.",
+    "summary": "I designed a desktop website for a fictional neighbourhood café. Guests can compare dishes and prices, look around the dining room and check what’s on before reserving.",
+    "coverAlt": "The Mora sunrise logo and coffee photograph frame a landing page for a fictional café in Bandra.",
+    "problem": "An inviting coffee photograph says little about whether a place works for a working lunch, a weekend brunch or an evening with friends.",
+    "task": "Help a first-time guest decide what to order, when to visit and whether the café suits their plans.",
+    "approach": "I used the bungalow’s story to introduce Mora, then moved from food to the room itself. Events, hours and reservation links come together near the end.",
     "decisions": [
       [
-        "See what’s on the menu",
-        "Categories make the list easier to scan. A plant-based filter narrows the options while keeping prices beside the dish names.",
+        "Price every favourite",
+        "The latte, toast, bun and pasta each have a photograph, a name, ingredients and a price in the same order. Guests can compare them across one row or open the full menu.",
         [
-          "Menu category",
-          "Plant-based",
-          "Dishes and prices"
+          "Sea salt latte",
+          "Forest toast",
+          "Morning bun",
+          "Tomato ribbons"
         ],
-        "A visitor can check their options before choosing a table."
+        "Four dishes show the range of the menu, from a ₹225 bun to ₹545 pasta."
       ],
       [
-        "Choose a setting",
-        "I gave each view a specific question to answer, from how far apart the tables are to what the space feels like in the evening.",
+        "Let guests see the room",
+        "A wide photograph shows the spacing between tables and the light by the windows. The strip below covers practical questions about Wi-Fi, pets, plant-based food and step-free entry.",
         [
-          "Dining room · Table spacing",
-          "Courtyard · Outdoor seating",
-          "Coffee bar · Counter seats",
-          "After hours · Evening light"
+          "Dining room",
+          "Patio",
+          "Access"
         ],
-        "Each view helps a visitor picture a different kind of visit."
+        "The dining room is the first of four views indicated in the gallery."
       ],
       [
-        "Review the whole plan",
-        "The event suggests a time. Visitors choose party size and seating, then edit those choices from a single review. This is a demo reservation for a fictional café. No booking is sent.",
+        "Bring the week and the hours together",
+        "The programme lists Friday music, Saturday brew school and a Sunday gathering. Right below it, the address and opening times give guests what they need to plan the trip.",
         [
-          "Event",
-          "Suggested time",
-          "Party size",
-          "Seating",
-          "Editable review"
+          "Weekly events",
+          "Opening hours",
+          "Reserve a table"
         ],
-        "An edit keeps the other reservation details in place."
+        "A reservation link follows the hours. The design stops at that invitation."
       ]
     ],
     "comparison": [
-      "Show the seating choices alongside the current reservation summary.",
-      "Use one decision per step and gather all selections in the final review."
+      "Start with the house favourites, then use the dining room and courtyard photographs to picture a visit.",
+      "Check the weekly programme and opening hours, or go directly to “Reserve a table” in the header."
     ],
-    "outcome": "The prototype connects a menu choice and a view of the space to an editable table request.",
-    "future": "I’d ask visitors to change only the seating choice at review and see if they trust the other details to stay in place."
+    "outcome": "A single desktop page serves guests who want to explore the café and regulars who already know they want a table.",
+    "future": "I’d ask a first-time visitor to plan a Saturday morning with a dog. I’d watch where they look for patio access, event times and the reservation link.",
+    "presentation": {
+      "decisionPanels": [
+        5,
+        6,
+        7
+      ],
+      "landingPanel": 9,
+      "desktopOnly": true
+    }
   },
   {
     "slug": "kirti-kunj",
@@ -401,51 +586,51 @@
       "08",
       "categories in the menu"
     ],
-    "cover": "/portfolio/kirti-kunj/model.webp",
-    "coverAlt": "Kirti Kunj Jewellers in gold beside a model wearing a pendant and earrings.",
-    "title": "Browsing jewellery by collection",
-    "summary": "I built a responsive jewellery storefront with a sliding menu, collection banners and a carousel for browsing pieces side by side.",
-    "problem": "A shopper looking for earrings shouldn’t have to scroll through every collection to find them.",
-    "task": "Give visitors a quick way to browse by category while leaving space for the jewellery photography.",
-    "approach": "I paired a compact category menu with large banners, then used smaller product groups for a closer look.",
+    "cover": "/portfolio/kirti-kunj/01-Kirti-Kunj.webp",
+    "coverAlt": "A ring among dark petals on the Kirti Kunj Jewellers landing page.",
+    "title": "From a collection to a single piece",
+    "summary": "I built a jewellery storefront with eight menu categories, collection photography and a carousel that updates the piece, name and price together.",
+    "problem": "A shopper who knows they want earrings needs a short route to that category. Someone looking for a gift might want to start with a photograph instead.",
+    "task": "Make it easy to scan categories, browse the latest collection and look at one piece at a time, even on a narrow screen.",
+    "approach": "I used Tailwind CSS to change the layout at different widths. JavaScript handles the sliding menu and keeps the selected piece and price together.",
     "decisions": [
       [
-        "Start with the piece",
-        "I used familiar names like rings, earrings and pendants in the navigation. A visitor can start with the kind of piece they have in mind.",
+        "Keep all eight categories",
+        "The desktop header gives each category a place in one row. On a phone, I moved the same labels into a drawer. The dimmed background keeps the collection in view.",
         [
           "Rings",
-          "Earrings",
-          "Pendants"
+          "Bangles & bracelets",
+          "Gifts"
         ],
-        "Three of the eight categories in the header."
+        "The mobile drawer leaves room for longer names like Bangles & Bracelets."
       ],
       [
-        "Give each collection space",
-        "I used wide crops to show the jewellery in context. The smaller images below let individual pieces stand out.",
+        "Show the collection at two scales",
+        "The Love banner shows how the necklace sits when worn. Below it, the New Collection row puts separate pieces on pale backgrounds so the stones and settings are easier to compare.",
         [
-          "Collection banner",
-          "Category tiles",
-          "Product details"
+          "Campaign",
+          "Collection",
+          "Product cards"
         ],
-        "How the page moves from a collection to individual pieces."
+        "On a phone, the four product cards form a single column."
       ],
       [
-        "Make the menu fit a phone",
-        "On narrow screens I moved the category list into a side panel. Visitors can open it, scan the names and close it to see the page again.",
+        "Change the piece and price together",
+        "I stored each photograph, product title and price in one JavaScript record. Both arrow controls use the same position in the list, so moving past the last piece returns to the first.",
         [
-          "Open menu",
-          "Browse categories",
-          "Close panel"
+          "Blue pendant",
+          "Emerald necklace",
+          "Third selection"
         ],
-        "The navigation keeps the category names visible on separate lines."
+        "Three consecutive selections from the mobile carousel. The portrait stays in place."
       ]
     ],
     "comparison": [
-      "A horizontal menu puts all eight categories above the photography.",
-      "A slide-out panel gives longer category names their own line."
+      "The portrait and carousel share a row. The category grid pairs two tall photographs with three smaller tiles.",
+      "The portrait moves above the carousel. The bracelet and ring become wide tiles, followed by smaller paired images."
     ],
-    "outcome": "I used Tailwind CSS for the responsive layout and JavaScript for the menu and carousel. The live project is a storefront landing page.",
-    "future": "I’d ask someone to find a gift on a phone and watch whether they start with the menu or the collection images.",
+    "outcome": "The working storefront shows how a menu, a product grid and a three-item carousel adapt across screen sizes. The project covers browsing through product selection.",
+    "future": "I’d give shoppers a gift budget and ask them to find a pendant. Where do they look first, and do they notice when the carousel price changes?",
     "date": "August 2025",
     "type": "Frontend",
     "role": "Frontend development",
@@ -457,9 +642,89 @@
     "prototypeUrl": null,
     "mobilePrototypeUrl": null,
     "demoUrl": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/portfolio/kirti-kunj/01-Kirti-Kunj.webp",
+        "caption": "Kirti Kunj Jewellers · Responsive storefront",
+        "alt": "A ring among dark petals on the Kirti Kunj Jewellers landing page.",
+        "width": 1600,
+        "height": 1250
+      },
+      {
+        "src": "/portfolio/kirti-kunj/02-Storefront.webp",
+        "caption": "The brief · Two ways to browse",
+        "alt": "A responsive jewellery catalogue built by Aman Mishra with Tailwind CSS and JavaScript.",
+        "width": 1600,
+        "height": 766
+      },
+      {
+        "src": "/portfolio/kirti-kunj/03-Identity.webp",
+        "caption": "Identity · Gold and ruby",
+        "alt": "The mandala from the Love banner and a close-up of gold jewellery with red stones.",
+        "width": 1600,
+        "height": 1020
+      },
+      {
+        "src": "/portfolio/kirti-kunj/04-Type-and-colour.webp",
+        "caption": "Typography and palette",
+        "alt": "Cinzel headlines, Buda menu labels and Urbanist product copy, with five colours used in the original CSS.",
+        "width": 1600,
+        "height": 1120
+      },
+      {
+        "src": "/portfolio/kirti-kunj/05-Category-menu.webp",
+        "caption": "Navigation · The open menu",
+        "alt": "The desktop category row and the mobile drawer with rings, earrings, pendants, necklace, bangles and bracelets, mangalsutra, chains and gifts.",
+        "width": 1600,
+        "height": 1230
+      },
+      {
+        "src": "/portfolio/kirti-kunj/06-Collections.webp",
+        "caption": "Collection hierarchy · Banner and products",
+        "alt": "The Love campaign followed by a row of four products with individual images, titles and prices.",
+        "width": 1600,
+        "height": 1650
+      },
+      {
+        "src": "/portfolio/kirti-kunj/07-Carousel.webp",
+        "caption": "Carousel · Three product states",
+        "alt": "Three consecutive mobile carousel selections show the same portrait with three different products and prices.",
+        "width": 1600,
+        "height": 1410
+      },
+      {
+        "src": "/portfolio/kirti-kunj/08-Category-grid.webp",
+        "caption": "Responsive category grid",
+        "alt": "The same product photography in a desktop mosaic and stacked mobile tiles.",
+        "width": 1600,
+        "height": 1350
+      },
+      {
+        "src": "/portfolio/kirti-kunj/09-Full-storefront.webp",
+        "caption": "Full landing page · Desktop and mobile",
+        "alt": "Kirti Kunj storefront on desktop and mobile, from Precious Gems to the collection gallery and footer.",
+        "width": 1600,
+        "height": 5742,
+        "tall": true
+      },
+      {
+        "src": "/portfolio/kirti-kunj/10-Credits.webp",
+        "caption": "Credits · Aman Mishra",
+        "alt": "Kirti Kunj Jewellers, frontend development by Aman Mishra, 2025.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
     "liveUrl": "https://jewellery-landing-page-six.vercel.app/",
-    "repoUrl": "https://github.com/AmanMishra107/jewellery-landing-page"
+    "repoUrl": "https://github.com/AmanMishra107/jewellery-landing-page",
+    "presentation": {
+      "decisionPanels": [
+        5,
+        6,
+        7
+      ],
+      "landingPanel": 9
+    }
   },
   {
     "slug": "kenzo-fitness",
@@ -475,51 +740,51 @@
       "04",
       "training plans"
     ],
-    "cover": "/portfolio/kenzo-fitness/athlete.webp",
-    "coverAlt": "Kenzo Fitness in lime lettering behind the athlete from the landing page.",
-    "title": "Comparing four training plans",
-    "summary": "I built a fitness landing page with interactive plan cards, trainer profiles and a mobile menu that jumps to each section.",
-    "problem": "A visitor may know their training goal without knowing which programme fits it.",
-    "task": "Let someone compare programmes, find a trainer and reach the contact options on one page.",
-    "approach": "I put each training goal on the face of a card and its programme details on the reverse.",
+    "cover": "/portfolio/kenzo-fitness/01-Kenzo-Fitness.webp",
+    "coverAlt": "Kenzo Fitness website with an athlete framed by the headline and four floating training metrics.",
+    "title": "Choosing a training plan",
+    "summary": "I built four training cards that flip from a goal to programme details and a monthly starting price. The same page introduces the trainers and exercise options.",
+    "problem": "Someone might know they want to get stronger without knowing the difference between a custom programme and a strength plan.",
+    "task": "Help visitors compare goals, see what a plan includes and find a coach who fits their interests.",
+    "approach": "I used CSS to give each card two faces. A JavaScript click handler flips only the selected card, leaving the other choices in view.",
     "decisions": [
       [
-        "Lead with a goal",
-        "The first side of each card names a training goal. I kept the additional details on the other side so the four options are easy to scan.",
+        "Lead with the goal",
+        "Custom Training, Strength & Skill, Fat Loss and HIIT Performance each have an icon, a one-line description and a See Plan button. I kept the button in the same position so it’s easy to find again.",
         [
-          "Strength & Skill",
-          "Fat Loss",
-          "HIIT Performance"
+          "Custom training",
+          "Strength & skill",
+          "HIIT performance"
         ],
-        "Three of the four programme choices."
+        "The four card fronts appear together here for comparison. The live grid wraps as the screen narrows."
       ],
       [
-        "Keep the details close",
-        "Flipping the card reveals what the plan includes. A visitor can return to the overview without opening a different page.",
+        "Put the details on the back",
+        "Selecting See Plan on Strength & Skill reveals the assessment, coaching, monthly goals and starting price of $129 per month. Go Back returns to the goal without moving to another page.",
         [
-          "Read the goal",
-          "Reveal the plan",
-          "Compare another"
+          "See Plan",
+          "Plan details",
+          "Go Back"
         ],
-        "Each programme has an overview and a detail view."
+        "Both sides of the Strength & Skill card, captured from the working site."
       ],
       [
-        "Connect the sections",
-        "I linked the menu to the page sections so visitors can move from plans to coaches and exercise examples without scrolling past everything in between.",
+        "Connect exercises with expertise",
+        "Visitors can jump from the menu to Trainers or Exercise. I paired every trainer portrait with a speciality and labelled the exercise photographs so each section answers a different question.",
         [
-          "Plans",
-          "Trainers",
-          "Exercise"
+          "Exercise gallery",
+          "Trainer profiles",
+          "Contact"
         ],
-        "Destinations in the main navigation."
+        "Trainer profiles on desktop and the exercise gallery on a phone."
       ]
     ],
     "comparison": [
-      "The navigation stays in a single row with links to the training sections.",
-      "A compact menu keeps the same section links within reach."
+      "The navigation stays in one row. Plan cards sit beside one another where space permits.",
+      "The same links move into an overlay. Plans stack vertically, and each card can flip in its own space."
     ],
-    "outcome": "I used CSS for the layout and card transitions, with JavaScript for the menu, page interactions and contact panel. This is a frontend demo.",
-    "future": "I’d compare a tap-to-reveal card with an expanded list to see which makes it easier to compare two plans using a keyboard or phone.",
+    "outcome": "The frontend connects four plan choices with six exercise examples, three trainer profiles and a contact form. The project demonstrates the browsing flow through to an enquiry.",
+    "future": "I’d ask a visitor to compare two plans on a phone and check whether they can recall the differences. I’d also test how a keyboard user moves from See Plan to Go Back.",
     "date": "August 2025",
     "type": "Frontend",
     "role": "Frontend development",
@@ -531,8 +796,88 @@
     "prototypeUrl": null,
     "mobilePrototypeUrl": null,
     "demoUrl": null,
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/portfolio/kenzo-fitness/01-Kenzo-Fitness.webp",
+        "caption": "Kenzo Fitness · Responsive landing page",
+        "alt": "Kenzo Fitness website with an athlete framed by the headline and four floating training metrics.",
+        "width": 1600,
+        "height": 1250
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/02-Brief.webp",
+        "caption": "The brief · Choosing a plan",
+        "alt": "A responsive fitness landing page with four plans, built by Aman Mishra with HTML, CSS and JavaScript.",
+        "width": 1600,
+        "height": 766
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/03-Identity.webp",
+        "caption": "Visual identity · Athlete and type",
+        "alt": "The hero athlete in black and white with bold Montserrat type on electric lime.",
+        "width": 1600,
+        "height": 1040
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/04-Type-and-colour.webp",
+        "caption": "Type and colour · Montserrat",
+        "alt": "Montserrat weights and five interface colours from the Kenzo stylesheet.",
+        "width": 1600,
+        "height": 1120
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/05-Plans.webp",
+        "caption": "Training plans · Four card fronts",
+        "alt": "The four original plan cards for Custom Training, Strength & Skill, Fat Loss and HIIT Performance, arranged for comparison.",
+        "width": 1600,
+        "height": 989
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/06-Flip.webp",
+        "caption": "Plan details · Front and back",
+        "alt": "Before and after selecting See Plan, showing strength assessments, coaching and the starting price of $129 per month.",
+        "width": 1600,
+        "height": 1192
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/07-Training.webp",
+        "caption": "Training and coaches",
+        "alt": "Three trainer profiles on desktop beside the exercise section on a phone.",
+        "width": 1600,
+        "height": 1316
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/08-Responsive.webp",
+        "caption": "Navigation · Desktop and mobile",
+        "alt": "The desktop hero beside the open phone menu with Home, About, Plans, Trainers and Exercise.",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/09-Full-site.webp",
+        "caption": "Full landing page · Desktop and mobile",
+        "alt": "Kenzo Fitness from the opening screen through plans, exercise examples, trainers, testimonials and footer.",
+        "width": 1600,
+        "height": 7858,
+        "tall": true
+      },
+      {
+        "src": "/portfolio/kenzo-fitness/10-Credits.webp",
+        "caption": "Credits · Aman Mishra",
+        "alt": "Kenzo Fitness, frontend development by Aman Mishra, 2025.",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
     "liveUrl": "https://kenzo-fitness.vercel.app/",
-    "repoUrl": "https://github.com/AmanMishra107/kenzo-fitness"
+    "repoUrl": "https://github.com/AmanMishra107/kenzo-fitness",
+    "presentation": {
+      "decisionPanels": [
+        5,
+        6,
+        7
+      ],
+      "landingPanel": 9
+    }
   }
 ]

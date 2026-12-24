@@ -59,7 +59,7 @@ function useStack() {
     const focus = (e: FocusEvent) => {
       if ((e.target as HTMLElement).matches(':focus-visible')) {
         update()
-        ;(e.target as HTMLElement).scrollIntoView({ block: 'nearest' })
+          ; (e.target as HTMLElement).scrollIntoView({ block: 'nearest' })
       }
     }
     const blur = (e: FocusEvent) => {
@@ -186,7 +186,7 @@ export function Work() {
       const id = requestAnimationFrame(() => {
         try {
           window.scrollTo(0, Number(sessionStorage.getItem('archive' + search)))
-        } catch {}
+        } catch { }
       })
       return () => cancelAnimationFrame(id)
     }
@@ -223,7 +223,7 @@ export function Work() {
     if (
       activeRef.current &&
       Math.abs(targetPos.current.x - currentPos.current.x) +
-        Math.abs(targetPos.current.y - currentPos.current.y) > 0.5
+      Math.abs(targetPos.current.y - currentPos.current.y) > 0.5
     ) {
       rafRef.current = requestAnimationFrame(runFloat)
     }
@@ -337,7 +337,7 @@ export function Work() {
             onClick={() => {
               try {
                 sessionStorage.setItem('archive' + search, String(window.scrollY))
-              } catch {}
+              } catch { }
             }}
             onPointerEnter={(e) => onRowEnter(e, p)}
             onPointerMove={onRowMove}
@@ -413,7 +413,7 @@ function Lightbox({ frames, start, close }: { frames: Frame[]; start: number; cl
             <button onClick={() => move(1)}>Next</button>
           </>
         )}
-        <button onClick={() => {toggle(!zoom);pane.current?.scrollTo(0,0)}}>{zoom ? 'Fit' : 'Zoom'}</button>
+        <button onClick={() => { toggle(!zoom); pane.current?.scrollTo(0, 0) }}>{zoom ? 'Fit' : 'Zoom'}</button>
         <button onClick={close}>Close ×</button>
       </div>
       <div className={'read ' + (frame.tall ? 'tall ' : '') + (zoom ? 'zoom' : '')} ref={pane}>
@@ -468,7 +468,7 @@ function Sources({ p, top = false }: { p: Project; top?: boolean }) {
             {p.desktopDesignUrl && p.desktopDesignUrl !== p.designUrl && (
               <Out href={p.desktopDesignUrl}>{p.slug === 'orvane' ? 'Case study in Figma' : 'Desktop design'}</Out>
             )}
-            {p.mobileDesignUrl && <Out href={p.mobileDesignUrl}>Mobile design</Out>}
+            {!p.presentation?.desktopOnly && p.mobileDesignUrl && <Out href={p.mobileDesignUrl}>Mobile design</Out>}
 
           </>
         )}
@@ -487,6 +487,8 @@ export function Study() {
   const back = '/works' + (state?.search || '')
   const [view, setView] = useState<number | null>(null)
   if (!p) return <Missing />
+  const panels = p.presentation
+  const desktopOnly = panels?.desktopOnly
   return (
     <div className={'wrap inner study' + (p.repoUrl ? ' codeStudy' : '')}>
       <div className="flex">
@@ -512,14 +514,18 @@ export function Study() {
           {p.date} · {p.repoUrl ? 'Frontend build' : 'Concept'}
         </div>
       </div>
-      <div className="leadart">
-        {p.slug === 'orvane' ? <Art p={p} /> : <Mockup p={p} />}
+      <div className={panels ? 'leadart panelCover' : 'leadart'}>
+        {panels ? <Art p={p} /> : <Mockup p={p} />}
       </div>
       <div className="case-actions">
         <Sources p={p} top />
-        {p.slug === 'orvane' && <Link to="#presentation" className="uline">View all ten panels</Link>}
+        {panels && (
+          <Link to="#presentation" className="uline">
+            View all {count(p.gallery.length).toLowerCase()} panels
+          </Link>
+        )}
       </div>
-      {p.slug !== 'orvane' && p.slug !== 'rove' && <p className="note">{p.name} · Illustrative mockup of the mobile and desktop layouts</p>}
+      {!panels && p.slug !== 'rove' && <p className="note">{p.name} · Illustrative mockup of the mobile and desktop layouts</p>}
       <div className="columns">
         {[
           ['The problem', p.problem],
@@ -535,7 +541,7 @@ export function Study() {
       <section className="section">
         <Heading title={p.repoUrl ? 'How I built it' : 'Design decisions'} />
         {p.decisions.map(([label, text, items, caption], i) => {
-          const frameIndex = p.slug === 'orvane' ? i + 4 : i
+          const frameIndex = panels ? panels.decisionPanels[i] - 1 : i
           return <article className="decision" key={i}>
             <div data-rise>
               <span className="mono">
@@ -573,7 +579,7 @@ export function Study() {
         })}
       </section>
       <section className="section">
-        <Heading title="Across screen sizes" />
+        <Heading title={desktopOnly ? 'Two ways to plan a visit' : 'Across screen sizes'} />
         {p.slug === 'rove' && p.gallery.length >= 6 && (
           <div className="sideBySide">
             {p.gallery.slice(4, 6).map((f, i) => (
@@ -586,22 +592,22 @@ export function Study() {
         <div className="compare">
           {p.comparison.map((text, i) => (
             <div key={text}>
-              <span className="mono">{i ? 'Mobile' : 'Desktop'}</span>
+              <span className="mono">{desktopOnly ? (i ? 'Plan ahead' : 'Explore') : (i ? 'Mobile' : 'Desktop')}</span>
               <h3>{text}</h3>
             </div>
           ))}
         </div>
       </section>
-      {p.slug === 'orvane' ? (
+      {panels ? (
         <section className="section story" id="presentation">
           <Heading title="The full case study">
-            <p>From the design brief to the mobile layout. Select a panel to zoom in.</p>
-            <button className="uline" onClick={() => setView(8)}>Open the full landing page</button>
+            <p>{p.repoUrl ? 'See the working site at desktop and phone widths.' : desktopOnly ? 'From the design brief to the full desktop page.' : 'From the design brief to the mobile layout.'} Select a panel to zoom in.</p>
+            <button className="uline" onClick={() => setView(panels.landingPanel - 1)}>Open the full landing page</button>
           </Heading>
           <div className="panels">
-            {p.gallery.map((f,i) => (
-              <button key={f.src} onClick={() => setView(i)} aria-label={'Enlarge panel ' + (i+1) + ' — ' + f.caption}>
-                <img width="1600" height={[1250,749,1040,1150,1430,1180,1130,1090,3980,980][i]} loading="lazy" src={asset(f.src)} alt={f.alt}/>
+            {p.gallery.map((f, i) => (
+              <button key={f.src} onClick={() => setView(i)} aria-label={'Enlarge panel ' + (i + 1) + ' — ' + f.caption}>
+                <img width={f.width} height={f.height} loading="lazy" src={asset(f.src)} alt={f.alt} />
               </button>
             ))}
           </div>
