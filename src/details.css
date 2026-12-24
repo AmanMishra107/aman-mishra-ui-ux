@@ -3580,10 +3580,110 @@ main {
     height: auto;
   }
 
+  .poster {
+    padding-bottom: 8px;
+    overflow: hidden;
+  }
+
   .rail {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 20px 18px;
+    display: block;
+    width: auto;
+    max-width: calc(100% - 16px);
+    margin: 10px 8px 0;
+    padding: 24px 18px 18px;
+    border-radius: 16px;
+    background: var(--cream);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .rail .intro {
+    margin: 0;
+  }
+
+  .rail .intro p {
+    max-width: 24ch;
+    font-size: clamp(1.36rem, 5.8vw, 1.68rem);
+    line-height: 1.24;
+    letter-spacing: -.035em;
+  }
+
+  .rail .intro ul {
+    margin: 18px 0 24px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .rail .intro li {
+    font-size: .68rem;
+    letter-spacing: .04em;
+    color: #5b3b28;
+  }
+
+  .rail .intro li::before {
+    color: var(--orange);
+  }
+
+  .rail .cv {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rail .cv>div:first-of-type {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #f6ece3;
+  }
+
+  .rail .cv .pill {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    padding: 6px 6px 6px 18px;
+    gap: 12px;
+    background: #1d0902;
+  }
+
+  .rail .cv .disc {
+    flex: none;
+    width: 38px;
+    height: 38px;
+  }
+
+  .rail .cv>.pdf {
+    display: inline-block;
+    margin: 0 0 14px;
+  }
+
+  .rail .cv .placeLine {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-top: 1px solid #2d0c0120;
+    border-bottom: 0;
+    padding: 14px 0 0;
+    margin: 0;
+  }
+
+  .rail .placeLine .istClock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
   }
 
   .introBlock .columns {
